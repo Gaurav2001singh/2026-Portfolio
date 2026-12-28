@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
       page.setAttribute('inert', '');
     });
     if (backdrop) backdrop.classList.remove('active');
+    document.body.classList.remove('no-scroll');
 
     document.querySelectorAll('.topnav a').forEach((a) => a.classList.remove('active'));
     const homeLink = document.querySelector('.topnav a[href="#home"]');
@@ -44,6 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
     targetPage.setAttribute('aria-hidden', 'false');
     targetPage.removeAttribute('inert');
     if (backdrop) backdrop.classList.add('active');
+    document.body.classList.add('no-scroll');
 
     document.querySelectorAll('.topnav a').forEach((a) => {
       a.classList.toggle('active', a.getAttribute('href') === `#${pageName}`);
@@ -320,23 +322,23 @@ document.addEventListener('DOMContentLoaded', () => {
       items: [
         {
           label: 'Website Development',
-          img: 'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=600&q=80',
+          img: 'assets/Website Development.avif',
         },
         {
           label: 'Full-Stack Applications',
-          img: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80',
+          img: 'assets/Full-Stack Applications.avif',
         },
         {
           label: 'Responsive Web Design',
-          img: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80',
+          img: 'assets/Responsive Web Design.avif',
         },
         {
           label: 'Website Maintenance',
-          img: 'https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=600&q=80',
+          img: 'assets/Website Maintenance.avif',
         },
         {
           label: 'API Integration',
-          img: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80',
+          img: 'assets/API Integration.avif',
         },
       ],
       ctaText: 'Start a Project →',
@@ -380,10 +382,10 @@ document.addEventListener('DOMContentLoaded', () => {
       items: [
         { label: 'ChatWeb', img: 'assets/chatweb.png' },
         { label: 'MS Enterprises', img: 'assets/msenterprises.png' },
-        { label: 'Todo Application', img: 'assets/todo (1).png' },
+        { label: 'Todo Application', img: 'assets/todo.png' },
         {
           label: 'Vision Academy',
-          img: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80',
+          img: 'assets/vision Academy.png',
         },
       ],
       ctaText: 'Open All Projects →',
@@ -396,23 +398,23 @@ document.addEventListener('DOMContentLoaded', () => {
       items: [
         {
           label: 'Project Architecture',
-          img: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=600&q=80',
+          img: 'assets/Project Architecture.avif',
         },
         {
           label: 'Database Design',
-          img: 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=600&q=80',
+          img: 'assets/Database Design.avif',
         },
         {
           label: 'Authentication',
-          img: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=600&q=80',
+          img: 'assets/Authentication.avif',
         },
         {
           label: 'Problems & Solutions',
-          img: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80',
+          img: 'assets/Problems & Solutions.avif',
         },
         {
           label: 'Development Decisions',
-          img: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80',
+          img: 'assets/Development Decisions.avif',
         },
       ],
       ctaText: 'Read Blog Notes →',
@@ -425,27 +427,27 @@ document.addEventListener('DOMContentLoaded', () => {
       items: [
         {
           label: 'VS Code',
-          img: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=600&q=80',
+          img: 'assets/VS Code.avif',
         },
         {
           label: 'GitHub',
-          img: 'https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=600&q=80',
+          img: 'assets/GitHub.avif',
         },
         {
           label: 'Postman',
-          img: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80',
+          img: 'assets/Postman.avif',
         },
         {
           label: 'Figma',
-          img: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=600&q=80',
+          img: 'assets/Figma.avif',
         },
         {
           label: 'Blender',
-          img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80',
+          img: 'assets/Blender.avif',
         },
         {
           label: 'SQL Server Management Studio',
-          img: 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=600&q=80',
+          img: 'assets/SQL Server Management Studio.avif',
         },
       ],
       ctaText: 'Get in Touch →',
