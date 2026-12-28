@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaurav Singh — Full-Stack Developer</title>
+  <link rel="icon" type="image/svg+xml" href="assets/MyLogo.svg" />
+  <meta name="theme-color" content="#070707" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="hero-shell">
+    <!-- TOP HEADER -->
+    <header class="topbar">
+      <div class="brand-cell">
+        <span class="brand-star">✳</span>
+        <span class="brand-name">GAURAV</span>
+      </div>
+
+      <nav class="topnav" aria-label="Primary Navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#blog">Blog</a>
+      </nav>
+
+      <div class="contact-cell">
+        <a href="#contact" class="btn-contact">Contact</a>
+      </div>
+    </header>
+
+    <!-- MAIN GRID BODY -->
+    <main class="hero-grid" id="home">
+      <span class="crosshair" aria-hidden="true"></span>
+
+      <article class="code-card">
+        <span class="corner tl"></span>
+        <span class="corner br"></span>
+        <h3>SCALABLE CODE</h3>
+        <p>
+          I Write Maintainable, Efficient, And Scalable Code Using Modern Development Practices And Frameworks.
+        </p>
+        <a href="#tech-stack" class="arrow-btn" data-info-modal="tech-stack" aria-label="View tech stack">→</a>
+      </article>
+
+      <!-- LEFT RAIL -->
+      <aside class="left-rail">
+        <div class="rail-top-info">
+          <span class="rail-status">
+            <span class="live-dot"></span>
+            <span class="status-text">OPEN TO WORK</span>
+          </span>
+          <span class="rail-divider"></span>
+          <span class="rail-clock" id="railClock">19:20 IST</span>
+        </div>
+
+        <div class="rail-socials">
+          <!-- Instagram -->
+          <a href="https://instagram.com/_gaurav6" target="_blank" rel="noopener" class="social-icon instagram"
+            aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+
+          <!-- GitHub -->
+          <a href="https://github.com/Gaurav2001singh" target="_blank" rel="noopener" class="social-icon github"
+            aria-label="GitHub">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z" />
+            </svg>
+          </a>
+        </div>
+      </aside>
+
+      <!-- CENTER & RIGHT STAGE -->
+      <section class="hero-stage">
+        <div class="portrait-wrap">
+          <img src="assets/myImg2Copy.png" alt="Gaurav Singh" class="hero-portrait" />
+        </div>
+
+        <!-- Top Right Menu List -->
+        <ul class="right-menu">
+          <li><a href="#services" data-info-modal="services">SERVICES</a></li>
+          <li><a href="#tech-stack" data-info-modal="tech-stack">TECH STACK</a></li>
+          <li><a href="#featured-work" data-info-modal="featured-work" class="active">FEATURED WORK</a></li>
+          <li><a href="#case-studies" data-info-modal="case-studies">CASE STUDIES</a></li>
+          <li><a href="#toolkit" data-info-modal="toolkit">TOOLKIT</a></li>
+        </ul>
+
+        <!-- Headline -->
+        <div class="headline-block">
+          <h1 class="headline">
+            WHERE<br />
+            CREATIVITY<br />
+            MEETS<span class="metallic-star" aria-hidden="true">✳</span><br />
+            RESULTS
+          </h1>
+
+          <a href="#contact" class="btn-white" data-page="contact">Start a Project</a>
+        </div>
+
+        <!-- Bottom Center Card: FULL-STACK DEVELOPMENT -->
+        <div class="fullstack-bar">
+          <h2>FULL-STACK<br />DEVELOPMENT</h2>
+          <p>
+            From frontend interfaces to backend systems, I build complete and scalable web solutions.
+          </p>
+        </div>
+
+        <!-- Bottom Right Card: BUILDING DIGITAL SOLUTIONS -->
+        <article class="solutions-card">
+          <span class="corner tl"></span>
+          <span class="corner br-orange"></span>
+          <div class="solutions-head">
+            <h3>BUILDING DIGITAL<br />SOLUTIONS</h3>
+            <span class="num-tag">[01]</span>
+          </div>
+          <p>
+            I help startups and businesses turn ideas into real products through modern web technologies and thoughtful
+            development.
+          </p>
+          <div class="mini-preview">
+            <img src="assets/msenterprises.png" alt="Project preview" />
+          </div>
+          <a href="#projects" class="see-projects" data-page="projects">SEE PROJECTS</a>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============================================
+       SLIDE-IN PAGES FROM RIGHT (Navbar Views)
+       ============================================ -->
+  <div class="slide-backdrop" id="slideBackdrop"></div>
+
+  <!-- 02 / ABOUT ME PANEL -->
+  <section class="slide-page slide-scroll" id="page-about" aria-hidden="true">
+    <div class="about-split">
+      <div class="about-visual">
+        <span class="about-logo-mark">Gaurav</span>
+        <img src="assets/marineDriveImg.png" alt="Gaurav Singh" class="about-photo" />
+
+        <span class="float-pill pill-1">Websites</span>
+        <span class="float-pill pill-2">3D &amp; Blender</span>
+        <span class="float-pill pill-3">Full-Stack</span>
+
+        <div class="visual-caption">
+          <p>Developer with a passion for creating fast, interactive digital experiences.</p>
+          <div class="visual-socials">
+            <a href="https://github.com/Gaurav2001singh" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
+            <a href="#contact" class="nav-trigger" data-page="contact" aria-label="Email">@</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <div class="slide-header-row">
+          <span class="section-eyebrow">02 / ABOUT ME</span>
+          <button class="btn-close-slide" data-close aria-label="Back to Home">✕ Close</button>
+        </div>
+
+        <h2 class="about-heading">
+          Beyond the code.<br />
+          <span>Building with purpose.</span>
+        </h2>
+
+        <div class="about-intro">
+          <p>
+            Hello, I'm <strong>Gaurav Singh</strong>, a Full-Stack Developer based in Mumbai. I build real-time web
+            applications, clean APIs, and interactive interfaces from scratch—turning ideas into reliable products.
+          </p>
+        </div>
+
+        <!-- EDUCATION -->
+        <div class="about-block">
+          <h3 class="block-title">EDUCATION</h3>
+          <div class="edu-card">
+            <div class="edu-head">
+              <h4>Bachelor of Science in Information Technology (BSc IT)</h4>
+              <span class="edu-tag">Completed</span>
+            </div>
+            <p class="edu-sub">Mumbai, Maharashtra • Graduate</p>
+            <p class="edu-meta">Core focus: Full-Stack Web Development, Database Management (SQL Server), C# / .NET, and
+              API &amp; Cloud Deployment.</p>
+          </div>
+        </div>
+
+        <!-- OTHER SKILLS -->
+        <div class="about-block">
+          <h3 class="block-title">OTHER SKILLS</h3>
+          <div class="pill-row">
+            <span class="info-pill">C# / .NET</span>
+            <span class="info-pill">ASP.NET Core MVC</span>
+            <span class="info-pill">ADO.NET</span>
+            <span class="info-pill">SQL Server (T-SQL)</span>
+            <span class="info-pill">Git &amp; GitHub</span>
+            <span class="info-pill">Cloudflare Workers</span>
+            <span class="info-pill">WebRTC &amp; Socket.IO</span>
+          </div>
+        </div>
+
+        <div class="about-block">
+          <h3 class="block-title">MY DEVELOPMENT JOURNEY</h3>
+          <div class="journey-grid">
+            <div class="journey-card">
+              <span class="j-num">01</span>
+              <h4>Frontend</h4>
+              <p>HTML, CSS &amp; JS</p>
+            </div>
+            <div class="journey-card">
+              <span class="j-num">02</span>
+              <h4>Backend</h4>
+              <p>Node.js, Express, C# / .NET</p>
+            </div>
+            <div class="journey-card">
+              <span class="j-num">03</span>
+              <h4>Full Stack</h4>
+              <p>SQL Server, WebRTC &amp; Cloud</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-block">
+          <h3 class="block-title">WHAT I DO</h3>
+          <div class="pill-row">
+            <span class="info-pill">Frontend</span>
+            <span class="info-pill">Backend</span>
+            <span class="info-pill">Database</span>
+          </div>
+        </div>
+
+        <div class="about-block">
+          <h3 class="block-title">MY PHILOSOPHY</h3>
+          <p class="philosophy-line">
+            Clean Code <span>|</span> Problem Solving <span>|</span> Continuous Learning <span>|</span> UX
+          </p>
+        </div>
+
+        <div class="about-block">
+          <h3 class="block-title">CURRENTLY EXPLORING</h3>
+          <div class="pill-row">
+            <span class="info-pill pill-orange">Three.js</span>
+            <span class="info-pill pill-orange">Blender</span>
+            <span class="info-pill pill-orange">GSAP</span>
+          </div>
+        </div>
+
+        <div class="about-footer">
+          <div class="about-cta-group">
+            <a href="#contact" class="btn-connect" data-page="contact">Let's Connect →</a>
+
+            <!-- Download CV (PDF) -->
+            <a href="assets/Gaurav Singh - Full-Stack Developer CV.pdf" download="Gaurav_Singh_CV.pdf"
+              class="btn-cv-outline" aria-label="Download CV as PDF">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download CV</span>
+            </a>
+
+            <!-- Preview CV in Modal -->
+            <button type="button" class="btn-cv-ghost" id="previewCvBtn"
+              data-cv-src="assets/Gaurav Singh - Full-Stack Developer CV.pdf" aria-label="Preview CV">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <span>Preview</span>
+            </button>
+          </div>
+
+          <span class="signature">gaurav</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / PROJECTS PANEL -->
+  <section class="slide-page slide-scroll" id="page-projects" aria-hidden="true">
+    <div class="slide-inner">
+      <div class="slide-header-row">
+        <span class="section-eyebrow">03 / PROJECTS</span>
+        <button class="btn-close-slide" data-close>✕ Close</button>
+      </div>
+
+      <h2 class="about-heading">Featured <span>Projects</span></h2>
+      <p class="slide-sub">
+        Selected full-stack web apps, real-time systems, and commercial deployments built from scratch. Click any
+        preview to view full screen.
+      </p>
+
+      <!-- CATEGORY TABS -->
+      <div class="proj-tabs" role="tablist" aria-label="Project categories">
+        <button class="proj-tab active" role="tab" aria-selected="true" data-proj-tab="real">
+          Real Projects <span class="tab-count">04</span>
+        </button>
+        <button class="proj-tab" role="tab" aria-selected="false" data-proj-tab="clones">
+          UI Practice / Clones <span class="tab-count">06</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: REAL / FULL-STACK PROJECTS -->
+      <div class="projects-list" data-proj-group="real">
+        <!-- Project 01 -->
+        <article class="proj-card">
+          <div class="proj-img-wrap" data-media-trigger>
+            <video src="videos/chatweb.mp4" poster="assets/chatweb.png" autoplay muted loop playsinline></video>
+            <span class="proj-badge">01</span>
+            <span class="media-expand-hint">⤢ Expand</span>
+          </div>
+          <div class="proj-body">
+            <h3>ChatWeb</h3>
+            <p>
+              Real-time messaging and WebRTC audio/video calling platform with Socket.IO, media uploads, and SQL Server
+              persistence.
+            </p>
+            <div class="pill-row">
+              <span class="info-pill">Node.js</span>
+              <span class="info-pill">Socket.IO</span>
+              <span class="info-pill">WebRTC</span>
+              <span class="info-pill">SQL Server</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://github.com/Gaurav2001singh/ChatWeb" target="_blank" rel="noopener"
+                class="proj-link">GitHub ↗</a>
+              <button type="button" class="proj-link muted btn-link-reset" data-case-study="chatweb">Case Study
+                →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 02 -->
+        <article class="proj-card">
+          <div class="proj-img-wrap" data-media-trigger>
+            <video src="videos/msenterprises video.mp4" poster="assets/Screenshot 2026-12-23 184009.png" autoplay muted
+              loop playsinline></video>
+            <span class="proj-badge">02</span>
+            <span class="media-expand-hint">⤢ Expand</span>
+          </div>
+          <div class="proj-body">
+            <h3>MS Enterprises</h3>
+            <p>
+              Live commercial website for industrial heat transfer fusing &amp; sublimation machines, deployed on
+              Cloudflare Workers.
+            </p>
+            <div class="pill-row">
+              <span class="info-pill">HTML5</span>
+              <span class="info-pill">CSS3</span>
+              <span class="info-pill">Vanilla JS</span>
+              <span class="info-pill">Cloudflare</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://official.msenterprises.workers.dev" target="_blank" rel="noopener" class="proj-link">Live
+                Site ↗</a>
+              <a href="https://github.com/Gaurav2001singh/ms-enterprises" target="_blank" rel="noopener"
+                class="proj-link muted">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 03 -->
+        <article class="proj-card">
+          <div class="proj-img-wrap" data-media-trigger>
+            <video src="videos/todo.mp4" poster="assets/todo (1).png" autoplay muted loop playsinline></video>
+            <span class="proj-badge">03</span>
+            <span class="media-expand-hint">⤢ Expand</span>
+          </div>
+          <div class="proj-body">
+            <h3>Todo-Web</h3>
+            <p>
+              Full-stack task manager powered by Node.js, Express REST APIs, and relational database storage in SQL
+              Server.
+            </p>
+            <div class="pill-row">
+              <span class="info-pill">Node.js</span>
+              <span class="info-pill">Express</span>
+              <span class="info-pill">SQL Server</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://github.com/Gaurav2001singh/Todo-Web" target="_blank" rel="noopener"
+                class="proj-link">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 04 -->
+        <article class="proj-card">
+          <div class="proj-img-wrap" data-media-trigger>
+            <video src="videos/calculator.mp4" autoplay muted loop playsinline></video>
+            <span class="proj-badge">04</span>
+            <span class="media-expand-hint">⤢ Expand</span>
+          </div>
+          <div class="proj-body">
+            <h3>CalculatorApp (C#)</h3>
+            <p>
+              Console calculator built with C# / .NET supporting arithmetic, trigonometry, and unit conversions using
+              delegates and events.
+            </p>
+            <div class="pill-row">
+              <span class="info-pill">C#</span>
+              <span class="info-pill">.NET</span>
+              <span class="info-pill">OOP</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://github.com/Gaurav2001singh" target="_blank" rel="noopener" class="proj-link">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- TAB 2: UI PRACTICE / CLONES -->
+      <div class="projects-list" data-proj-group="clones" hidden>
+        <!-- Clone 01 -->
+        <article class="proj-card">
+          <div class="proj-img-wrap" data-media-trigger>
+            <video src="videos/amazonWebPage.mp4" autoplay muted loop playsinline></video>
+            <span class="proj-badge">01</span>
+            <span class="media-expand-hint">⤢ Expand</span>
+          </div>
+          <div class="proj-body">
+            <h3>Amazon Home Page</h3>
+            <p>Amazon Home Page clone built using HTML, CSS &amp; JS.</p>
+            <div class="pill-row">
+              <span class="info-pill">HTML</span>
+              <span class="info-pill">CSS</span>
+              <span class="info-pill">JS</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://github.com/Gaurav2001singh" target="_blank" rel="noopener" class="proj-link">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Clone 02 -->
+        <article class="proj-card">
+          <div class="proj-img-wrap" data-media-trigger>
+            <video src="videos/visionHomePage.mp4" autoplay muted loop playsinline></video>
+            <span class="proj-badge">02</span>
+            <span class="media-expand-hint">⤢ Expand</span>
+          </div>
+          <div class="proj-body">
+            <h3>Vision Classes Web</h3>
+            <p>Vision Home Page UI built using HTML, CSS &amp; JS.</p>
+            <div class="pill-row">
+              <span class="info-pill">HTML</span>
+              <span class="info-pill">CSS</span>
+              <span class="info-pill">JS</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://github.com/Gaurav2001singh" target="_blank" rel="noopener" class="proj-link">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Clone 03 -->
+        <article class="proj-card">
+          <div class="proj-img-wrap" data-media-trigger>
+            <video src="videos/visoinloginpage.mp4" autoplay muted loop playsinline></video>
+            <span class="proj-badge">03</span>
+            <span class="media-expand-hint">⤢ Expand</span>
+          </div>
+          <div class="proj-body">
+            <h3>Vision Classes Login Page</h3>
+            <p>Vision Login Page UI built using HTML, CSS &amp; JS.</p>
+            <div class="pill-row">
+              <span class="info-pill">HTML</span>
+              <span class="info-pill">CSS</span>
+              <span class="info-pill">JS</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://github.com/Gaurav2001singh" target="_blank" rel="noopener" class="proj-link">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Clone 04 -->
+        <article class="proj-card">
+          <div class="proj-img-wrap" data-media-trigger>
+            <video src="videos/ikea.mp4" autoplay muted loop playsinline></video>
+            <span class="proj-badge">04</span>
+            <span class="media-expand-hint">⤢ Expand</span>
+          </div>
+          <div class="proj-body">
+            <h3>IKEA Web</h3>
+            <p>IKEA web clone built using HTML, CSS &amp; JS.</p>
+            <div class="pill-row">
+              <span class="info-pill">HTML</span>
+              <span class="info-pill">CSS</span>
+              <span class="info-pill">JS</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://github.com/Gaurav2001singh" target="_blank" rel="noopener" class="proj-link">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Clone 05 -->
+        <article class="proj-card">
+          <div class="proj-img-wrap" data-media-trigger>
+            <video src="videos/ridge&river.mp4" autoplay muted loop playsinline></video>
+            <span class="proj-badge">05</span>
+            <span class="media-expand-hint">⤢ Expand</span>
+          </div>
+          <div class="proj-body">
+            <h3>Travel Web</h3>
+            <p>Travel landing page built using HTML, CSS &amp; JS.</p>
+            <div class="pill-row">
+              <span class="info-pill">HTML</span>
+              <span class="info-pill">CSS</span>
+              <span class="info-pill">JS</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://github.com/Gaurav2001singh" target="_blank" rel="noopener" class="proj-link">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Clone 06 -->
+        <article class="proj-card">
+          <div class="proj-img-wrap" data-media-trigger>
+            <img src="assets/spotify.png" alt="Spotify Web clone preview" />
+            <span class="proj-badge">06</span>
+            <span class="media-expand-hint">⤢ Expand</span>
+          </div>
+          <div class="proj-body">
+            <h3>Spotify Web clone</h3>
+            <p>Spotify web clone built using HTML, CSS &amp; JS.</p>
+            <div class="pill-row">
+              <span class="info-pill">HTML</span>
+              <span class="info-pill">CSS</span>
+              <span class="info-pill">JS</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://github.com/Gaurav2001singh" target="_blank" rel="noopener" class="proj-link">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- CLIENT QUOTE (MS ENTERPRISES) -->
+      <div class="about-block client-feedback">
+        <h3 class="block-title">CLIENT FEEDBACK</h3>
+        <blockquote class="client-quote-card">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <p class="quote-text">
+            Having our machine catalog live online made it much easier for buyers to check specifications and contact
+            us directly. The site loads fast on mobile and gives MS Enterprises a professional presence.
+          </p>
+          <footer class="quote-author">
+            <strong>Jitendra Singh</strong>
+            <span>Founder, MS Enterprises • Mumbai</span>
+          </footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / BLOG PANEL -->
+  <section class="slide-page slide-scroll" id="page-blog" aria-hidden="true">
+    <div class="slide-inner">
+      <div class="slide-header-row">
+        <span class="section-eyebrow">04 / BLOG</span>
+        <button class="btn-close-slide" data-close>✕ Close</button>
+      </div>
+
+      <h2 class="about-heading">Articles &amp; <span>Notes</span></h2>
+      <p class="slide-sub">
+        Quick write-ups on full-stack architecture, real-time web development, and 3D workflows.
+      </p>
+
+      <div class="blog-list">
+        <article class="blog-item" data-blog-post="cloudflare-workers" role="button" tabindex="0">
+          <span class="blog-date">DEC 2026</span>
+          <div class="blog-info">
+            <h3>Deploying Static Sites Fast on Cloudflare Workers</h3>
+            <p>How I moved a commercial machine-manufacturing catalog to static JSON hosting for instant load times and
+              zero backend overhead.</p>
+          </div>
+          <span class="blog-arrow" aria-label="Read article">→</span>
+        </article>
+
+        <article class="blog-item" data-blog-post="webrtc-socketio" role="button" tabindex="0">
+          <span class="blog-date">NOV 2026</span>
+          <div class="blog-info">
+            <h3>Building WebRTC Video Calls with Socket.IO</h3>
+            <p>Lessons learned setting up signaling servers, STUN/TURN relays, and real-time messaging rooms from
+              scratch.</p>
+          </div>
+          <span class="blog-arrow" aria-label="Read article">→</span>
+        </article>
+
+        <article class="blog-item" data-blog-post="sql-triggers" role="button" tabindex="0">
+          <span class="blog-date">OCT 2026</span>
+          <div class="blog-info">
+            <h3>SQL Server Triggers &amp; Stored Procedures for Beginners</h3>
+            <p>Practical patterns for keeping relational data clean and automating backend logic directly inside T-SQL.
+            </p>
+          </div>
+          <span class="blog-arrow" aria-label="Read article">→</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 / CONTACT PANEL -->
+  <section class="slide-page slide-scroll" id="page-contact" aria-hidden="true">
+    <div class="about-split">
+      <!-- LEFT ORANGE-BACKLIT PHOTO PANEL -->
+      <div class="about-visual">
+        <span class="about-logo-mark">Gaurav</span>
+        <img src="assets/contactSection.png" alt="Gaurav Singh" class="about-photo photo-contain" />
+
+        <!-- Floating Pills -->
+        <span class="float-pill pill-1">Open to Work</span>
+        <span class="float-pill pill-2">Freelance</span>
+        <span class="float-pill pill-3">Mumbai, IN</span>
+
+        <!-- Caption + Socials (Properly placed inside .about-visual) -->
+        <div class="visual-caption">
+          <p>Have an idea or opportunity? Let's build something great together.</p>
+          <div class="contact-socials">
+            <a href="https://instagram.com/_gaurav6" target="_blank" rel="noopener" class="social-icon instagram"
+              aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+
+            <a href="https://github.com/Gaurav2001singh" target="_blank" rel="noopener" class="social-icon github"
+              aria-label="GitHub">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT DARK SCROLLABLE CONTENT PANEL -->
+      <div class="about-content">
+        <div class="slide-header-row">
+          <span class="section-eyebrow">05 / CONTACT</span>
+          <button class="btn-close-slide" data-close aria-label="Back to Home">✕ Close</button>
+        </div>
+
+        <h2 class="about-heading">
+          Let's build<br />
+          <span>something great.</span>
+        </h2>
+
+        <p class="slide-sub">
+          Have a project, internship, or full-time opportunity in mind? Drop a message or reach out directly.
+        </p>
+
+        <div class="contact-details">
+          <div class="detail-row">
+            <span class="detail-label">EMAIL</span>
+            <a href="mailto:rajs14571@gmail.com">rajs14571@gmail.com</a>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">LOCATION</span>
+            <span>Mumbai, Maharashtra, India</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">GITHUB</span>
+            <a href="https://github.com/Gaurav2001singh" target="_blank" rel="noopener">github.com/Gaurav2001singh ↗</a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" style="margin-top: 28px;" novalidate>
+          <div class="form-group">
+            <label for="cName">NAME</label>
+            <input type="text" id="cName" name="name" placeholder="Your name" required />
+            <span class="field-error" id="errName"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="cEmail">EMAIL</label>
+            <input type="email" id="cEmail" name="email" placeholder="you@example.com" required />
+            <span class="field-error" id="errEmail"></span>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="cMessage">MESSAGE</label>
+              <span class="char-count" id="charCount">0 / 500</span>
+            </div>
+            <textarea id="cMessage" name="message" rows="5" maxlength="500"
+              placeholder="Tell me about your project or role..." required></textarea>
+            <span class="field-error" id="errMessage"></span>
+          </div>
+
+          <button type="submit" class="btn-connect btn-submit" id="submitBtn">
+            <span class="btn-text">Send Message →</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       MEDIA LIGHTBOX MODAL (Video, Image & PDF Preview)
+       ============================================ -->
+  <div class="media-modal" id="mediaModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="media-modal-backdrop" id="mediaModalBackdrop"></div>
+    <div class="media-modal-box">
+      <div class="media-modal-header">
+        <span class="media-modal-title" id="mediaModalTitle">Project Preview</span>
+        <button class="btn-close-slide" id="mediaModalClose" aria-label="Close preview">✕ Close</button>
+      </div>
+      <div class="media-modal-body" id="mediaModalBody">
+        <!-- Video, Image, or PDF iframe injected here via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       RIGHT-MENU INFO MODAL (Services, Stack, Work, Case Studies, Toolkit, Blog)
+       ============================================ -->
+  <div class="info-modal" id="infoModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="info-modal-backdrop" id="infoModalBackdrop"></div>
+    <div class="info-modal-box">
+      <div class="info-modal-header">
+        <span class="info-modal-eyebrow" id="infoModalEyebrow">01 / SERVICES</span>
+        <button class="btn-close-slide" id="infoModalClose" aria-label="Close modal">✕ Close</button>
+      </div>
+      <div class="info-modal-body" id="infoModalBody">
+        <!-- Content injected dynamically by script.js -->
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

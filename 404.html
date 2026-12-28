@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page Not Found | Gaurav Singh</title>
+  <link rel="icon" type="image/svg+xml" href="assets/MyLogo.svg" />
+  <meta name="theme-color" content="#070707" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070707;
+      --line: rgba(255, 255, 255, 0.12);
+      --orange: #ff6a00;
+      --orange-glow: rgba(255, 106, 0, 0.35);
+      --text: #f5f5f5;
+      --muted: #9a9a9a;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle Diagonal Hatch Background matching hero-stage */
+    body {
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.015),
+          rgba(255, 255, 255, 0.015) 2px,
+          transparent 2px,
+          transparent 8px
+        ),
+        var(--bg);
+    }
+
+    .topbar-404 {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 36px;
+      border-bottom: 1px solid var(--orange-glow);
+      background: rgba(8, 8, 8, 0.96);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-star {
+      color: var(--orange);
+      font-size: 1.05rem;
+    }
+
+    .status-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--orange);
+    }
+
+    .stage-404 {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .card-404 {
+      position: relative;
+      width: min(560px, 100%);
+      padding: 52px 44px;
+      background: rgba(14, 14, 14, 0.9);
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+
+    /* Orange Corner Brackets */
+    .corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+    }
+
+    .corner.tl {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid var(--orange);
+      border-left: 2px solid var(--orange);
+    }
+
+    .corner.br {
+      right: -1px;
+      bottom: -1px;
+      border-right: 2px solid var(--orange);
+      border-bottom: 2px solid var(--orange);
+    }
+
+    .code-404 {
+      font-size: clamp(4.5rem, 14vw, 7.5rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .code-404 span {
+      color: var(--orange);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      color: var(--orange);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 400px;
+      margin: 0 auto 30px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-home,
+    .btn-back {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      padding: 12px 24px;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-home {
+      background: var(--orange);
+      color: #ffffff;
+    }
+
+    .btn-home:hover {
+      background: #ff7f24;
+      transform: translateY(-1px);
+    }
+
+    .btn-back {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e5e5e5;
+      cursor: pointer;
+    }
+
+    .btn-back:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    @media (max-width: 480px) {
+      .topbar-404 {
+        padding: 0 20px;
+      }
+
+      .card-404 {
+        padding: 40px 24px;
+      }
+
+      .btn-home,
+      .btn-back {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar-404">
+    <a href="/" class="brand">
+      <span class="brand-star">✳</span>
+      <span>GAURAV</span>
+    </a>
+    <span class="status-tag">ERR // 404</span>
+  </header>
+
+  <main class="stage-404">
+    <section class="card-404">
+      <span class="corner tl"></span>
+      <span class="corner br"></span>
+
+      <p class="eyebrow">ROUTE NOT FOUND</p>
+      <div class="code-404">4<span>0</span>4</div>
+      <h1>This page slipped off the grid.</h1>
+      <p>
+        The link you followed may be broken or the page may have moved. Head back to the main portfolio to explore my work.
+      </p>
+
+      <div class="actions">
+        <a href="/" class="btn-home">← Back to Home</a>
+        <button type="button" class="btn-back" onclick="history.back()">Go Back</button>
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>
