@@ -680,4 +680,37 @@ document.addEventListener('DOMContentLoaded', () => {
       mediaModal.setAttribute('aria-hidden', 'false');
     });
   }
+
+  // ===== Welcome Splash Overlay =====
+(function initWelcomeScreen() {
+  const screen = document.getElementById("welcome-screen");
+  const skipBtn = document.getElementById("welcome-skip");
+  if (!screen) return;
+
+  // Show only once per browser session
+  if (sessionStorage.getItem("portfolioWelcomeSeen") === "true") {
+    screen.remove();
+    return;
+  }
+
+  document.body.classList.add("welcome-lock");
+
+  const closeWelcome = () => {
+    if (screen.classList.contains("is-hidden")) return;
+    screen.classList.add("is-hidden");
+    document.body.classList.remove("welcome-lock");
+    sessionStorage.setItem("portfolioWelcomeSeen", "true");
+    setTimeout(() => screen.remove(), 750);
+  };
+
+  // Auto-dismiss after 2.2 seconds
+  const timer = setTimeout(closeWelcome, 2200);
+
+  if (skipBtn) {
+    skipBtn.addEventListener("click", () => {
+      clearTimeout(timer);
+      closeWelcome();
+    });
+  }
+})();
 });
