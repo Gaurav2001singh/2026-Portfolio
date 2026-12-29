@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Internal triggers (About, Projects, Contact links)
+  // Internal triggers
   triggerLinks.forEach((el) => {
     el.addEventListener('click', (e) => {
       e.preventDefault();
@@ -79,9 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
   closeButtons.forEach((btn) => btn.addEventListener('click', closeAllSlides));
   if (backdrop) backdrop.addEventListener('click', closeAllSlides);
 
-  // ============================================
-  // INTERACTIVE CONTACT FORM (Web3Forms)
-  // ============================================
+  // INTERACTIVE CONTACT FORM
   const contactForm = document.getElementById('contactForm');
   const formStatus = document.getElementById('formStatus');
   const submitBtn = document.getElementById('submitBtn');
@@ -187,9 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ============================================
-  // LIVE MUMBAI (IST) CLOCK IN LEFT RAIL
-  // ============================================
+  // LIVE (IST) CLOCK
   const railClock = document.getElementById('railClock');
   function updateClock() {
     if (!railClock) return;
@@ -205,9 +201,7 @@ document.addEventListener('DOMContentLoaded', () => {
   updateClock();
   setInterval(updateClock, 30000);
 
-  // ============================================
-  // PROJECTS CATEGORY TABS (Real vs UI Clones)
-  // ============================================
+  // PROJECTS CATEGORY TABS
   const projTabs = document.querySelectorAll('.proj-tab');
   const projGroups = document.querySelectorAll('[data-proj-group]');
   const clientQuoteCard = document.querySelector('.client-feedback');
@@ -233,9 +227,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // ============================================
-  // MEDIA LIGHTBOX MODAL (Videos, Images & CV PDF)
-  // ============================================
+  // MEDIA LIGHTBOX MODAL
   const mediaModal = document.getElementById('mediaModal');
   const mediaModalBackdrop = document.getElementById('mediaModalBackdrop');
   const mediaModalClose = document.getElementById('mediaModalClose');
@@ -255,6 +247,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     mediaModal.classList.remove('open');
     mediaModal.setAttribute('aria-hidden', 'true');
+    mediaModal.setAttribute('inert', '');
     mediaModalBody.innerHTML = '';
   }
 
@@ -289,15 +282,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
       mediaModal.classList.add('open');
       mediaModal.setAttribute('aria-hidden', 'false');
+      mediaModal.removeAttribute('inert');
     });
   });
 
   if (mediaModalClose) mediaModalClose.addEventListener('click', closeMediaModal);
   if (mediaModalBackdrop) mediaModalBackdrop.addEventListener('click', closeMediaModal);
 
-  // ============================================
   // RIGHT-MENU INFO MODAL
-  // ============================================
   const infoModal = document.getElementById('infoModal');
   const infoModalBackdrop = document.getElementById('infoModalBackdrop');
   const infoModalClose = document.getElementById('infoModalClose');
@@ -312,6 +304,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     infoModal.classList.remove('open');
     infoModal.setAttribute('aria-hidden', 'true');
+    infoModal.setAttribute('inert', '');
   }
 
   const infoModalData = {
@@ -320,26 +313,11 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'What I Offer',
       desc: 'End-to-end web development solutions tailored for clients and growing businesses.',
       items: [
-        {
-          label: 'Website Development',
-          img: 'assets/Website Development.avif',
-        },
-        {
-          label: 'Full-Stack Applications',
-          img: 'assets/Full-Stack Applications.avif',
-        },
-        {
-          label: 'Responsive Web Design',
-          img: 'assets/Responsive Web Design.avif',
-        },
-        {
-          label: 'Website Maintenance',
-          img: 'assets/Website Maintenance.avif',
-        },
-        {
-          label: 'API Integration',
-          img: 'assets/API Integration.avif',
-        },
+        { label: 'Website Development', img: 'assets/Website Development.avif' },
+        { label: 'Full-Stack Applications', img: 'assets/Full-Stack Applications.avif' },
+        { label: 'Responsive Web Design', img: 'assets/Responsive Web Design.avif' },
+        { label: 'Website Maintenance', img: 'assets/Website Maintenance.avif' },
+        { label: 'API Integration', img: 'assets/API Integration.avif' },
       ],
       ctaText: 'Start a Project →',
       ctaPage: 'contact',
@@ -349,11 +327,7 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Core Technologies',
       desc: 'Organized by layer—what I actually use to build, ship, and maintain web applications.',
       categories: [
-        {
-          name: 'Frontend',
-          count: '03',
-          tags: ['HTML5', 'CSS3', 'Vanilla JS'],
-        },
+        { name: 'Frontend', count: '03', tags: ['HTML5', 'CSS3', 'Vanilla JS'] },
         {
           name: 'Backend & Database',
           count: '06',
@@ -380,13 +354,10 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Best Completed Projects',
       desc: 'Selected projects with screenshots, live demos, and interactive video previews.',
       items: [
-        { label: 'ChatWeb', img: 'assets/chatweb.png' },
-        { label: 'MS Enterprises', img: 'assets/msenterprises.png' },
-        { label: 'Todo Application', img: 'assets/todo.png' },
-        {
-          label: 'Vision Academy',
-          img: 'assets/vision Academy.png',
-        },
+        { label: 'ChatWeb', img: 'assets/chatweb.webp' },
+        { label: 'MS Enterprises', img: 'assets/msenterprises.webp' },
+        { label: 'Todo Application', img: 'assets/todo.webp' },
+        { label: 'Vision Academy', img: 'assets/vision Academy.webp' },
       ],
       ctaText: 'Open All Projects →',
       ctaPage: 'projects',
@@ -396,26 +367,11 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'How I Build Projects',
       desc: 'Deep dives into architecture, problem solving, and real-world development decisions.',
       items: [
-        {
-          label: 'Project Architecture',
-          img: 'assets/Project Architecture.avif',
-        },
-        {
-          label: 'Database Design',
-          img: 'assets/Database Design.avif',
-        },
-        {
-          label: 'Authentication',
-          img: 'assets/Authentication.avif',
-        },
-        {
-          label: 'Problems & Solutions',
-          img: 'assets/Problems & Solutions.avif',
-        },
-        {
-          label: 'Development Decisions',
-          img: 'assets/Development Decisions.avif',
-        },
+        { label: 'Project Architecture', img: 'assets/Project Architecture.avif' },
+        { label: 'Database Design', img: 'assets/Database Design.avif' },
+        { label: 'Authentication', img: 'assets/Authentication.avif' },
+        { label: 'Problems & Solutions', img: 'assets/Problems & Solutions.avif' },
+        { label: 'Development Decisions', img: 'assets/Development Decisions.avif' },
       ],
       ctaText: 'Read Blog Notes →',
       ctaPage: 'blog',
@@ -425,30 +381,12 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Development Environment',
       desc: 'Daily tools I rely on for coding, API testing, UI design, and 3D modeling.',
       items: [
-        {
-          label: 'VS Code',
-          img: 'assets/VS Code.avif',
-        },
-        {
-          label: 'GitHub',
-          img: 'assets/GitHub.avif',
-        },
-        {
-          label: 'Postman',
-          img: 'assets/Postman.avif',
-        },
-        {
-          label: 'Figma',
-          img: 'assets/Figma.avif',
-        },
-        {
-          label: 'Blender',
-          img: 'assets/Blender.avif',
-        },
-        {
-          label: 'SQL Server Management Studio',
-          img: 'assets/SQL Server Management Studio.avif',
-        },
+        { label: 'VS Code', img: 'assets/VS Code.avif' },
+        { label: 'GitHub', img: 'assets/GitHub.avif' },
+        { label: 'Postman', img: 'assets/Postman.avif' },
+        { label: 'Figma', img: 'assets/Figma.avif' },
+        { label: 'Blender', img: 'assets/Blender.avif' },
+        { label: 'SQL Server Management Studio', img: 'assets/SQL Server Management Studio.avif' },
       ],
       ctaText: 'Get in Touch →',
       ctaPage: 'contact',
@@ -495,7 +433,7 @@ document.addEventListener('DOMContentLoaded', () => {
             (item) => `
             <div class="info-item-card">
               <div class="info-card-thumb">
-                <img src="${item.img}" alt="${item.label}" loading="lazy" />
+                <img src="${item.img}" alt="${item.label}" loading="lazy" decoding="async" />
               </div>
               <div class="info-card-label">
                 <span class="info-arrow">▸</span>
@@ -528,13 +466,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
       infoModal.classList.add('open');
       infoModal.setAttribute('aria-hidden', 'false');
+      infoModal.removeAttribute('inert');
     });
   });
 
   if (infoModalClose) infoModalClose.addEventListener('click', closeInfoModal);
   if (infoModalBackdrop) infoModalBackdrop.addEventListener('click', closeInfoModal);
 
-  // Unified Escape Key Handler
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (mediaModal && mediaModal.classList.contains('open')) {
@@ -546,9 +484,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // ============================================
   // READABLE BLOG POSTS & CASE STUDIES
-  // ============================================
   const blogArticles = {
     'cloudflare-workers': {
       eyebrow: '04 / BLOG • DEC 2026',
@@ -645,6 +581,7 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
     infoModal.classList.add('open');
     infoModal.setAttribute('aria-hidden', 'false');
+    infoModal.removeAttribute('inert');
   }
 
   document.querySelectorAll('[data-blog-post]').forEach((item) => {
@@ -665,9 +602,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // ============================================
-  // CV PDF PREVIEW (Uses existing mediaModal)
-  // ============================================
+  // CV PDF PREVIEW
   const previewCvBtn = document.getElementById('previewCvBtn');
   if (previewCvBtn && mediaModal && mediaModalBody && mediaModalTitle) {
     previewCvBtn.addEventListener('click', () => {
@@ -678,39 +613,129 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
       mediaModal.classList.add('open');
       mediaModal.setAttribute('aria-hidden', 'false');
+      mediaModal.removeAttribute('inert');
     });
   }
 
   // ===== Welcome Splash Overlay =====
-(function initWelcomeScreen() {
-  const screen = document.getElementById("welcome-screen");
-  const skipBtn = document.getElementById("welcome-skip");
-  if (!screen) return;
+  (function initWelcomeScreen() {
+    const screen = document.getElementById('welcome-screen');
+    const skipBtn = document.getElementById('welcome-skip');
+    if (!screen) return;
 
-  // Show only once per browser session
-  if (sessionStorage.getItem("portfolioWelcomeSeen") === "true") {
-    screen.remove();
-    return;
-  }
+    if (sessionStorage.getItem('portfolioWelcomeSeen') === 'true') {
+      screen.remove();
+      return;
+    }
 
-  document.body.classList.add("welcome-lock");
+    document.body.classList.add('welcome-lock');
 
-  const closeWelcome = () => {
-    if (screen.classList.contains("is-hidden")) return;
-    screen.classList.add("is-hidden");
-    document.body.classList.remove("welcome-lock");
-    sessionStorage.setItem("portfolioWelcomeSeen", "true");
-    setTimeout(() => screen.remove(), 750);
-  };
+    const percentEl = document.getElementById('percentage');
+    const progressBar = screen.querySelector('.wp-progress-bar');
 
-  // Auto-dismiss after 2.2 seconds
-  const timer = setTimeout(closeWelcome, 2200);
+    if (percentEl || progressBar) {
+      const duration = 2000;
+      const startTime = performance.now();
 
-  if (skipBtn) {
-    skipBtn.addEventListener("click", () => {
-      clearTimeout(timer);
-      closeWelcome();
-    });
-  }
-})();
+      const updateProgress = (now) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        if (percentEl) percentEl.textContent = `${Math.round(progress * 100)}%`;
+        if (progressBar) progressBar.style.transform = `scaleX(${progress})`;
+        if (progress < 1) {
+          requestAnimationFrame(updateProgress);
+        }
+      };
+
+      requestAnimationFrame(updateProgress);
+    }
+
+    const closeWelcome = () => {
+      if (screen.classList.contains('is-hidden')) return;
+      screen.classList.add('is-hidden');
+      document.body.classList.remove('welcome-lock');
+      sessionStorage.setItem('portfolioWelcomeSeen', 'true');
+      setTimeout(() => screen.remove(), 750);
+    };
+
+    const timer = setTimeout(closeWelcome, 2600);
+
+    if (skipBtn) {
+      skipBtn.addEventListener('click', () => {
+        clearTimeout(timer);
+        closeWelcome();
+      });
+    }
+
+    function initWelcomeHeader() {
+      const greetingEl = document.getElementById('wpGreeting');
+      const yearEl = document.getElementById('wpYear');
+      const timeEl = document.getElementById('wpTime');
+      if (!greetingEl && !yearEl && !timeEl) return;
+
+      const now = new Date();
+
+      const istHour = Number(
+        new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          hour12: false,
+        }).format(now)
+      );
+
+      const istYear = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Kolkata',
+        year: 'numeric',
+      }).format(now);
+
+      let greeting = 'Good evening 🌇';
+      if (istHour >= 5 && istHour < 12) {
+        greeting = 'Good morning 🌅';
+      } else if (istHour >= 12 && istHour < 17) {
+        greeting = 'Good afternoon ☀️';
+      } else if (istHour >= 17 && istHour < 22) {
+        greeting = 'Good evening 🌇';
+      } else {
+        greeting = 'Good night 🌙';
+      }
+
+      if (yearEl) yearEl.textContent = istYear;
+
+      if (greetingEl) {
+        greetingEl.textContent = '';
+        greetingEl.classList.add('is-typing');
+
+        const chars = Array.from(greeting);
+        let index = 0;
+        const typeSpeed = 75;
+
+        const typeNext = () => {
+          if (index < chars.length) {
+            greetingEl.textContent += chars[index];
+            index++;
+            setTimeout(typeNext, typeSpeed);
+          } else {
+            setTimeout(() => greetingEl.classList.remove('is-typing'), 1000);
+          }
+        };
+
+        setTimeout(typeNext, 1000);
+      }
+
+      const updateClock = () => {
+        if (!timeEl) return;
+        const istTime = new Date().toLocaleTimeString('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true,
+        });
+        timeEl.textContent = `${istTime.toUpperCase()} IST`;
+      };
+
+      updateClock();
+      setInterval(updateClock, 10000);
+    }
+
+    initWelcomeHeader();
+  })();
 });

@@ -5,33 +5,76 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gaurav Singh — Full-Stack Developer</title>
+  <meta name="description"
+    content="Portfolio of Gaurav Singh — Full-Stack Developer & IT Professional specializing in HTML, CSS, JavaScript, Node.js, .NET, and SQL Server." />
   <link rel="icon" type="image/svg+xml" href="assets/MyLogo.svg" />
   <meta name="theme-color" content="#070707" />
+  <link rel="preload" as="image" href="./assets/myImg2Copy.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script>
+    if (sessionStorage.getItem("portfolioWelcomeSeen") === "true") {
+      document.documentElement.classList.add("skip-welcome");
+    }
+  </script>
 </head>
 
 <body>
   <!-- Welcome Splash Overlay -->
   <div id="welcome-screen" class="welcome-overlay" aria-label="Welcome screen">
-    <div class="welcome-content">
-      <p class="welcome-tag">PORTFOLIO 2026</p>
-      <h1 class="welcome-title">
-        GAURAV <span class="welcome-accent">SINGH</span>
-      </h1>
-      <p class="welcome-subtitle">Full-Stack Developer &amp; IT Professional</p>
+    <div class="wp-frame">
+      <header class="wp-top">
+        <span class="wp-label" id="wpGreeting">Good morning</span>
+        <span class="wp-year" id="wpYear">2026</span>
+        <span class="wp-num" id="wpTime">--:-- IST</span>
+      </header>
 
-      <div class="welcome-progress-track">
-        <div class="welcome-progress-bar"></div>
+      <div class="wp-hero" aria-hidden="true">
+        <span class="wp-title">PORTFOLIO</span>
       </div>
 
-      <button id="welcome-skip" class="welcome-skip-btn" type="button">
-        Enter Portfolio &rarr;
-      </button>
+      <div class="wp-portrait-wrap">
+        <img src="./assets/myImg2Copy.webp" alt="Gaurav Singh" class="wp-portrait" width="600" height="800"
+          decoding="async" fetchpriority="high" />
+      </div>
+
+      <footer class="wp-bottom">
+        <div class="wp-bottom-left">
+          <svg class="wp-emblem" viewBox="0 0 88 52" width="76" height="45" fill="none" aria-hidden="true">
+            <circle cx="26" cy="26" r="24" fill="#ff6a00" />
+            <circle cx="58" cy="26" r="21" stroke="#ff6a00" stroke-width="6" />
+            <path d="M40 9a24 24 0 0 1 0 34" fill="#0c0c0c" />
+          </svg>
+          <p class="wp-desc">
+            Full-stack developer crafting fast, responsive web applications, real-time systems, and modern digital
+            experiences from Mumbai.
+          </p>
+        </div>
+
+        <div class="wp-bottom-right">
+          <h2 class="wp-name">Gaurav Singh</h2>
+          <p class="wp-desc">
+            Specialized in HTML, CSS, JavaScript, Node.js, Socket.IO, WebRTC, and SQL Server. Always building with clean
+            code and purpose.
+          </p>
+
+          <div class="wp-actions">
+            <div class="wp-progress-wrap">
+              <div class="wp-progress-track">
+                <div class="wp-progress-bar"></div>
+              </div>
+              <span id="percentage">0%</span>
+            </div>
+            <button id="welcome-skip" class="wp-skip-btn" type="button">
+              Enter Portfolio &rarr;
+            </button>
+          </div>
+        </div>
+      </footer>
     </div>
   </div>
 
@@ -106,7 +149,7 @@
       <!-- CENTER & RIGHT STAGE -->
       <section class="hero-stage">
         <div class="portrait-wrap">
-          <img src="assets/myImg2Copy.png" alt="Gaurav Singh" class="hero-portrait" />
+          <img src="assets/myImg2Copy.webp" alt="Gaurav Singh" class="hero-portrait" decoding="async" />
         </div>
 
         <!-- Top Right Menu List -->
@@ -151,7 +194,8 @@
             development.
           </p>
           <div class="mini-preview">
-            <img src="assets/msenterprises.png" alt="Project preview" />
+            <img src="assets/msenterprises.webp" alt="Project preview" width="400" height="225" loading="lazy"
+              decoding="async" />
           </div>
           <a href="#projects" class="see-projects" data-page="projects">SEE PROJECTS</a>
         </article>
@@ -165,11 +209,12 @@
   <div class="slide-backdrop" id="slideBackdrop"></div>
 
   <!-- 02 / ABOUT ME PANEL -->
-  <section class="slide-page slide-scroll" id="page-about" aria-hidden="true">
+  <section class="slide-page slide-scroll" id="page-about" aria-hidden="true" inert>
     <div class="about-split">
       <div class="about-visual">
         <span class="about-logo-mark">Gaurav</span>
-        <img src="assets/marineDriveImg.png" alt="Gaurav Singh" class="about-photo" />
+        <img src="assets/marineDriveImg.webp" alt="Gaurav Singh" class="about-photo" width="600" height="800"
+          loading="lazy" decoding="async" />
 
         <span class="float-pill pill-1">Websites</span>
         <span class="float-pill pill-2">3D &amp; Blender</span>
@@ -280,7 +325,6 @@
           <div class="about-cta-group">
             <a href="#contact" class="btn-connect" data-page="contact">Let's Connect →</a>
 
-            <!-- Download CV (PDF) -->
             <a href="assets/Gaurav Singh - Full-Stack Developer CV.pdf" download="Gaurav_Singh_CV.pdf"
               class="btn-cv-outline" aria-label="Download CV as PDF">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
@@ -292,7 +336,6 @@
               <span>Download CV</span>
             </a>
 
-            <!-- Preview CV in Modal -->
             <button type="button" class="btn-cv-ghost" id="previewCvBtn"
               data-cv-src="assets/Gaurav Singh - Full-Stack Developer CV.pdf" aria-label="Preview CV">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
@@ -311,7 +354,7 @@
   </section>
 
   <!-- 03 / PROJECTS PANEL -->
-  <section class="slide-page slide-scroll" id="page-projects" aria-hidden="true">
+  <section class="slide-page slide-scroll" id="page-projects" aria-hidden="true" inert>
     <div class="slide-inner">
       <div class="slide-header-row">
         <span class="section-eyebrow">03 / PROJECTS</span>
@@ -339,7 +382,7 @@
         <!-- Project 01 -->
         <article class="proj-card">
           <div class="proj-img-wrap" data-media-trigger>
-            <video src="videos/chatweb.mp4" poster="assets/chatweb.png" autoplay muted loop playsinline></video>
+            <video src="videos/chatweb.mp4" poster="assets/chatweb.webp" preload="none" muted loop playsinline></video>
             <span class="proj-badge">01</span>
             <span class="media-expand-hint">⤢ Expand</span>
           </div>
@@ -367,8 +410,8 @@
         <!-- Project 02 -->
         <article class="proj-card">
           <div class="proj-img-wrap" data-media-trigger>
-            <video src="videos/msenterprises video.mp4" poster="assets/Screenshot 2026-12-23 184009.png" autoplay muted
-              loop playsinline></video>
+            <video src="videos/msenterprises video.mp4" poster="assets/Screenshot 2026-12-23 184009.webp" preload="none"
+              muted loop playsinline></video>
             <span class="proj-badge">02</span>
             <span class="media-expand-hint">⤢ Expand</span>
           </div>
@@ -396,7 +439,7 @@
         <!-- Project 03 -->
         <article class="proj-card">
           <div class="proj-img-wrap" data-media-trigger>
-            <video src="videos/todo.mp4" poster="assets/todo.png" autoplay muted loop playsinline></video>
+            <video src="videos/todo.mp4" poster="assets/todo.webp" preload="none" muted loop playsinline></video>
             <span class="proj-badge">03</span>
             <span class="media-expand-hint">⤢ Expand</span>
           </div>
@@ -421,7 +464,7 @@
         <!-- Project 04 -->
         <article class="proj-card">
           <div class="proj-img-wrap" data-media-trigger>
-            <video src="videos/calculator.mp4" autoplay muted loop playsinline></video>
+            <video src="videos/calculator.mp4" preload="none" muted loop playsinline></video>
             <span class="proj-badge">04</span>
             <span class="media-expand-hint">⤢ Expand</span>
           </div>
@@ -448,7 +491,7 @@
         <!-- Clone 01 -->
         <article class="proj-card">
           <div class="proj-img-wrap" data-media-trigger>
-            <video src="videos/amazonWebPage.mp4" autoplay muted loop playsinline></video>
+            <video src="videos/amazonWebPage.mp4" preload="none" muted loop playsinline></video>
             <span class="proj-badge">01</span>
             <span class="media-expand-hint">⤢ Expand</span>
           </div>
@@ -469,7 +512,7 @@
         <!-- Clone 02 -->
         <article class="proj-card">
           <div class="proj-img-wrap" data-media-trigger>
-            <video src="videos/visionHomePage.mp4" autoplay muted loop playsinline></video>
+            <video src="videos/visionHomePage.mp4" preload="none" muted loop playsinline></video>
             <span class="proj-badge">02</span>
             <span class="media-expand-hint">⤢ Expand</span>
           </div>
@@ -490,7 +533,7 @@
         <!-- Clone 03 -->
         <article class="proj-card">
           <div class="proj-img-wrap" data-media-trigger>
-            <video src="videos/visoinloginpage.mp4" autoplay muted loop playsinline></video>
+            <video src="videos/visoinloginpage.mp4" preload="none" muted loop playsinline></video>
             <span class="proj-badge">03</span>
             <span class="media-expand-hint">⤢ Expand</span>
           </div>
@@ -511,7 +554,7 @@
         <!-- Clone 04 -->
         <article class="proj-card">
           <div class="proj-img-wrap" data-media-trigger>
-            <video src="videos/ikea.mp4" autoplay muted loop playsinline></video>
+            <video src="videos/ikea.mp4" preload="none" muted loop playsinline></video>
             <span class="proj-badge">04</span>
             <span class="media-expand-hint">⤢ Expand</span>
           </div>
@@ -532,7 +575,7 @@
         <!-- Clone 05 -->
         <article class="proj-card">
           <div class="proj-img-wrap" data-media-trigger>
-            <video src="videos/ridge&river.mp4" autoplay muted loop playsinline></video>
+            <video src="videos/ridge&river.mp4" preload="none" muted loop playsinline></video>
             <span class="proj-badge">05</span>
             <span class="media-expand-hint">⤢ Expand</span>
           </div>
@@ -553,7 +596,8 @@
         <!-- Clone 06 -->
         <article class="proj-card">
           <div class="proj-img-wrap" data-media-trigger>
-            <img src="assets/spotify.png" alt="Spotify Web clone preview" />
+            <img src="assets/spotify.webp" alt="Spotify Web clone preview" width="600" height="338" loading="lazy"
+              decoding="async" />
             <span class="proj-badge">06</span>
             <span class="media-expand-hint">⤢ Expand</span>
           </div>
@@ -591,7 +635,7 @@
   </section>
 
   <!-- 04 / BLOG PANEL -->
-  <section class="slide-page slide-scroll" id="page-blog" aria-hidden="true">
+  <section class="slide-page slide-scroll" id="page-blog" aria-hidden="true" inert>
     <div class="slide-inner">
       <div class="slide-header-row">
         <span class="section-eyebrow">04 / BLOG</span>
@@ -638,19 +682,18 @@
   </section>
 
   <!-- 05 / CONTACT PANEL -->
-  <section class="slide-page slide-scroll" id="page-contact" aria-hidden="true">
+  <section class="slide-page slide-scroll" id="page-contact" aria-hidden="true" inert>
     <div class="about-split">
       <!-- LEFT ORANGE-BACKLIT PHOTO PANEL -->
       <div class="about-visual">
         <span class="about-logo-mark">Gaurav</span>
-        <img src="assets/contactSection.png" alt="Gaurav Singh" class="about-photo photo-contain" />
+        <img src="assets/contactSection.webp" alt="Gaurav Singh" class="about-photo photo-contain" width="600"
+          height="800" loading="lazy" decoding="async" />
 
-        <!-- Floating Pills -->
         <span class="float-pill pill-1">Open to Work</span>
         <span class="float-pill pill-2">Freelance</span>
         <span class="float-pill pill-3">Mumbai, IN</span>
 
-        <!-- Caption + Socials (Properly placed inside .about-visual) -->
         <div class="visual-caption">
           <p>Have an idea or opportunity? Let's build something great together.</p>
           <div class="contact-socials">
@@ -740,39 +783,31 @@
     </div>
   </section>
 
-  <!-- ============================================
-       MEDIA LIGHTBOX MODAL (Video, Image & PDF Preview)
-       ============================================ -->
-  <div class="media-modal" id="mediaModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <!-- MEDIA LIGHTBOX MODAL -->
+  <div class="media-modal" id="mediaModal" aria-hidden="true" inert role="dialog" aria-modal="true">
     <div class="media-modal-backdrop" id="mediaModalBackdrop"></div>
     <div class="media-modal-box">
       <div class="media-modal-header">
         <span class="media-modal-title" id="mediaModalTitle">Project Preview</span>
         <button class="btn-close-slide" id="mediaModalClose" aria-label="Close preview">✕ Close</button>
       </div>
-      <div class="media-modal-body" id="mediaModalBody">
-        <!-- Video, Image, or PDF iframe injected here via JS -->
-      </div>
+      <div class="media-modal-body" id="mediaModalBody"></div>
     </div>
   </div>
 
-  <!-- ============================================
-       RIGHT-MENU INFO MODAL (Services, Stack, Work, Case Studies, Toolkit, Blog)
-       ============================================ -->
-  <div class="info-modal" id="infoModal" aria-hidden="true" role="dialog" aria-modal="true">
+  <!-- RIGHT-MENU INFO MODAL -->
+  <div class="info-modal" id="infoModal" aria-hidden="true" inert role="dialog" aria-modal="true">
     <div class="info-modal-backdrop" id="infoModalBackdrop"></div>
     <div class="info-modal-box">
       <div class="info-modal-header">
         <span class="info-modal-eyebrow" id="infoModalEyebrow">01 / SERVICES</span>
         <button class="btn-close-slide" id="infoModalClose" aria-label="Close modal">✕ Close</button>
       </div>
-      <div class="info-modal-body" id="infoModalBody">
-        <!-- Content injected dynamically by script.js -->
-      </div>
+      <div class="info-modal-body" id="infoModalBody"></div>
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 
 </html>
