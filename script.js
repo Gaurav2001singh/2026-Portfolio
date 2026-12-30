@@ -62,6 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const target = href.slice(1);
       if (target === 'home') {
         closeAllSlides();
+        window.location.reload();
       } else {
         openSlide(target);
       }
@@ -313,11 +314,11 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'What I Offer',
       desc: 'End-to-end web development solutions tailored for clients and growing businesses.',
       items: [
-        { label: 'Website Development', img: 'assets/Website Development.avif' },
-        { label: 'Full-Stack Applications', img: 'assets/Full-Stack Applications.avif' },
-        { label: 'Responsive Web Design', img: 'assets/Responsive Web Design.avif' },
-        { label: 'Website Maintenance', img: 'assets/Website Maintenance.avif' },
-        { label: 'API Integration', img: 'assets/API Integration.avif' },
+        { label: 'Website Development', img: 'assets/Website Development.webp' },
+        { label: 'Full-Stack Applications', img: 'assets/Full-Stack Applications.webp' },
+        { label: 'Responsive Web Design', img: 'assets/Responsive Web Design.webp' },
+        { label: 'Website Maintenance', img: 'assets/Website Maintenance.webp' },
+        { label: 'API Integration', img: 'assets/API Integration.webp' },
       ],
       ctaText: 'Start a Project →',
       ctaPage: 'contact',
@@ -367,11 +368,11 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'How I Build Projects',
       desc: 'Deep dives into architecture, problem solving, and real-world development decisions.',
       items: [
-        { label: 'Project Architecture', img: 'assets/Project Architecture.avif' },
-        { label: 'Database Design', img: 'assets/Database Design.avif' },
-        { label: 'Authentication', img: 'assets/Authentication.avif' },
-        { label: 'Problems & Solutions', img: 'assets/Problems & Solutions.avif' },
-        { label: 'Development Decisions', img: 'assets/Development Decisions.avif' },
+        { label: 'Project Architecture', img: 'assets/Project Architecture.webp' },
+        { label: 'Database Design', img: 'assets/Database Design.webp' },
+        { label: 'Authentication', img: 'assets/Authentication.webp' },
+        { label: 'Problems & Solutions', img: 'assets/Problems & Solutions.webp' },
+        { label: 'Development Decisions', img: 'assets/Development Decisions.webp' },
       ],
       ctaText: 'Read Blog Notes →',
       ctaPage: 'blog',
@@ -381,12 +382,12 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Development Environment',
       desc: 'Daily tools I rely on for coding, API testing, UI design, and 3D modeling.',
       items: [
-        { label: 'VS Code', img: 'assets/VS Code.avif' },
-        { label: 'GitHub', img: 'assets/GitHub.avif' },
-        { label: 'Postman', img: 'assets/Postman.avif' },
-        { label: 'Figma', img: 'assets/Figma.avif' },
-        { label: 'Blender', img: 'assets/Blender.avif' },
-        { label: 'SQL Server Management Studio', img: 'assets/SQL Server Management Studio.avif' },
+        { label: 'VS Code', img: 'assets/VS Code.webp' },
+        { label: 'GitHub', img: 'assets/GitHub.webp' },
+        { label: 'Postman', img: 'assets/Postman.webp' },
+        { label: 'Figma', img: 'assets/Figma.webp' },
+        { label: 'Blender', img: 'assets/Blender.webp' },
+        { label: 'SQL Server Management Studio', img: 'assets/SQL Server Management Studio.webp' },
       ],
       ctaText: 'Get in Touch →',
       ctaPage: 'contact',
