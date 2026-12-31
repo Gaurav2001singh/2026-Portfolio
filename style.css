@@ -9,6 +9,7 @@
   --muted: #b5b5b5;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+  --header-h: 74px;
 }
 
 * {
@@ -23,7 +24,7 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   min-height: 100vh;
-  /* overflow-x: hidden; */
+  min-height: 100dvh;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -59,7 +60,7 @@ body.no-scroll {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(16px, 2.5vw, 32px);
+  padding: clamp(12px, 2.5vw, 32px);
   transform: translate3d(0, 0, 0);
   will-change: transform, opacity;
   backface-visibility: hidden;
@@ -78,20 +79,22 @@ body.no-scroll {
   height: 100%;
   max-width: 1440px;
   background:
-    repeating-linear-gradient(-45deg,
+    repeating-linear-gradient(
+      -45deg,
       rgba(255, 255, 255, 0.02),
       rgba(255, 255, 255, 0.02) 2px,
       transparent 2px,
-      transparent 8px),
+      transparent 8px
+    ),
     rgba(12, 12, 12, 0.96);
   border: 1px solid var(--line, rgba(255, 255, 255, 0.14));
-  border-radius: 60px;
-  padding: clamp(20px, 3vw, 44px) clamp(20px, 4vw, 56px);
+  border-radius: clamp(24px, 4vw, 60px);
+  padding: clamp(18px, 3vw, 44px) clamp(16px, 4vw, 56px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
-  box-shadow: 0 0 5px rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.1);
   opacity: 0;
   transform: translate3d(0, 48px, 0);
   will-change: transform, opacity;
@@ -103,7 +106,6 @@ body.no-scroll {
     opacity: 0;
     transform: translate3d(0, 48px, 0);
   }
-
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
@@ -147,16 +149,8 @@ body.no-scroll {
 }
 
 @keyframes wpBlink {
-
-  0%,
-  50% {
-    opacity: 1;
-  }
-
-  51%,
-  100% {
-    opacity: 0;
-  }
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
 }
 
 /* Giant "PORTFOLIO" Display Type */
@@ -175,7 +169,7 @@ body.no-scroll {
 .wp-title {
   display: inline-block;
   font-family: Impact, 'Arial Narrow', 'Inter', sans-serif;
-  font-size: clamp(4.2rem, 18.2vw, 17.5rem);
+  font-size: clamp(3.4rem, 18vw, 17.5rem);
   font-weight: 900;
   line-height: 0.85;
   letter-spacing: -0.01em;
@@ -190,7 +184,7 @@ body.no-scroll {
   left: 50%;
   bottom: 0;
   transform: translateX(-50%);
-  height: clamp(54%, 72vh, 80%);
+  height: clamp(50%, 72vh, 80%);
   z-index: 3;
   display: flex;
   align-items: flex-end;
@@ -319,21 +313,25 @@ a {
 .hero-shell {
   width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   background: #050505;
+  padding-top: var(--header-h);
 }
 
 /* TOP HEADER */
 .topbar {
-  height: 74px;
+  height: var(--header-h);
   display: grid;
   grid-template-columns: 180px 1fr 220px;
   align-items: center;
   border-bottom: 1px solid var(--orange-glow);
-  background: rgba(8, 8, 8, 0.96);
-  position: sticky;
+  background: rgba(8, 8, 8);
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 20;
 }
 
@@ -504,14 +502,16 @@ a {
 /* HERO STAGE */
 .hero-stage {
   position: relative;
-  min-height: calc(100vh - 74px);
+  min-height: calc(100vh - var(--header-h));
   overflow: hidden;
   background:
-    repeating-linear-gradient(-45deg,
+    repeating-linear-gradient(
+      -45deg,
       rgba(255, 255, 255, 0.015),
       rgba(255, 255, 255, 0.015) 2px,
       transparent 2px,
-      transparent 8px),
+      transparent 8px
+    ),
     rgba(12, 12, 12, 0.82);
 }
 
@@ -563,7 +563,7 @@ a {
   height: 92%;
   max-width: 100%;
   object-fit: cover;
-  filter: grayscale(100%) contrast(1.15);
+  /* filter: grayscale(100%) contrast(1.15); */
   margin-left: 110px;
 }
 
@@ -659,11 +659,13 @@ a {
   width: 240px;
   padding: 20px 18px 46px;
   background:
-    repeating-linear-gradient(-45deg,
+    repeating-linear-gradient(
+      -45deg,
       rgba(255, 255, 255, 0.015),
       rgba(255, 255, 255, 0.015) 2px,
       transparent 2px,
-      transparent 8px),
+      transparent 8px
+    ),
     rgba(12, 12, 12, 0.82);
   border: 1px solid rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(10px);
@@ -736,9 +738,11 @@ a {
   bottom: 0;
   height: 175px;
   padding: 28px 34px 26px;
-  background: linear-gradient(115deg,
-      rgba(30, 30, 30, 0.92) 10%,
-      rgba(115, 115, 115, 0.45) 50%);
+  background: linear-gradient(
+    115deg,
+    rgba(30, 30, 30, 0.92) 10%,
+    rgba(115, 115, 115, 0.45) 50%
+  );
   backdrop-filter: blur(20px);
   z-index: 6;
 }
@@ -767,11 +771,13 @@ a {
   width: 230px;
   padding: 22px 20px 20px;
   background:
-    repeating-linear-gradient(-45deg,
+    repeating-linear-gradient(
+      -45deg,
       rgba(255, 255, 255, 0.015),
       rgba(255, 255, 255, 0.015) 2px,
       transparent 2px,
-      transparent 8px),
+      transparent 8px
+    ),
     rgba(14, 14, 14, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
@@ -839,7 +845,7 @@ a {
    ============================================ */
 .slide-backdrop {
   position: fixed;
-  inset: 74px 0 0 0;
+  inset: var(--header-h) 0 0 0;
   background: rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(4px);
   opacity: 0;
@@ -855,10 +861,11 @@ a {
 
 .slide-page {
   position: fixed;
-  top: 74px;
+  top: var(--header-h);
   right: 0;
   width: 100%;
-  height: calc(100vh - 74px);
+  height: calc(100vh - var(--header-h));
+  height: calc(100dvh - var(--header-h));
   background: #0d0d0d;
   transform: translateX(100%);
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
@@ -916,12 +923,9 @@ a {
 }
 
 @keyframes gentleTilt {
-
-  0%,
-  100% {
+  0%, 100% {
     transform: rotate(-2deg);
   }
-
   50% {
     transform: rotate(2deg);
   }
@@ -940,20 +944,9 @@ a {
   z-index: 4;
 }
 
-.pill-1 {
-  bottom: 36%;
-  left: 16%;
-}
-
-.pill-2 {
-  bottom: 26%;
-  left: 10%;
-}
-
-.pill-3 {
-  bottom: 22%;
-  right: 14%;
-}
+.pill-1 { bottom: 36%; left: 16%; }
+.pill-2 { bottom: 26%; left: 10%; }
+.pill-3 { bottom: 22%; right: 14%; }
 
 .visual-caption {
   position: absolute;
@@ -1795,9 +1788,7 @@ a {
 }
 
 @keyframes btnSpin {
-  to {
-    transform: rotate(360deg);
-  }
+  to { transform: rotate(360deg); }
 }
 
 .form-status {
@@ -2249,8 +2240,12 @@ a {
 
 /* 3. Mobile Phones (≤ 768px) */
 @media (max-width: 768px) {
+  :root {
+    --header-h: 92px;
+  }
+
   .topbar {
-    height: auto;
+    height: var(--header-h);
     grid-template-columns: 1fr auto;
     grid-template-areas:
       "brand contact"
@@ -2260,13 +2255,13 @@ a {
   .brand-cell {
     grid-area: brand;
     justify-content: flex-start;
-    padding: 14px 20px;
+    padding: 10px 20px;
     border-right: none;
   }
 
   .contact-cell {
     grid-area: contact;
-    padding: 10px 20px;
+    padding: 8px 20px;
   }
 
   .btn-contact {
@@ -2276,7 +2271,7 @@ a {
 
   .topnav {
     grid-area: nav;
-    padding: 10px 20px;
+    padding: 8px 20px;
     gap: 22px;
     border-top: 1px solid var(--line);
     justify-content: space-between;
@@ -2286,12 +2281,6 @@ a {
 
   .topnav::-webkit-scrollbar {
     display: none;
-  }
-
-  .slide-backdrop,
-  .slide-page {
-    top: 88px;
-    height: calc(100vh - 40px);
   }
 
   .hero-stage {
@@ -2323,20 +2312,9 @@ a {
     height: 280px;
   }
 
-  .pill-1 {
-    bottom: 42%;
-    left: 10%;
-  }
-
-  .pill-2 {
-    bottom: 28%;
-    left: 6%;
-  }
-
-  .pill-3 {
-    bottom: 32%;
-    right: 8%;
-  }
+  .pill-1 { bottom: 42%; left: 10%; }
+  .pill-2 { bottom: 28%; left: 6%; }
+  .pill-3 { bottom: 32%; right: 8%; }
 
   .info-modal-body {
     padding: 22px 20px 26px;
@@ -2357,7 +2335,6 @@ a {
     padding: 20px 18px 22px;
   }
 
-  /* 👇 Added here: fixes greeting wrapping & spacing on mobile */
   .wp-top {
     grid-template-columns: 1fr 1fr;
     grid-template-areas:
@@ -2376,7 +2353,8 @@ a {
   }
 
   .wp-year {
-    color: white;
+    grid-area: year;
+    color: #ffffff;
     text-align: left;
   }
 
@@ -2392,7 +2370,7 @@ a {
   }
 
   .wp-title {
-    font-size: clamp(3.4rem, 19vw, 6.2rem);
+    font-size: clamp(3.2rem, 18.5vw, 6.2rem);
   }
 
   .wp-portrait-wrap {
@@ -2441,16 +2419,16 @@ a {
   }
 
   .brand-cell {
-    padding: 12px 14px;
+    padding: 10px 14px;
     font-size: 0.8rem;
   }
 
   .contact-cell {
-    padding: 10px 14px;
+    padding: 8px 14px;
   }
 
   .topnav {
-    padding: 10px 14px;
+    padding: 8px 14px;
     gap: 16px;
     font-size: 0.78rem;
   }
