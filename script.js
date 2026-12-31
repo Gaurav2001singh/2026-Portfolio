@@ -412,8 +412,8 @@ document.addEventListener('DOMContentLoaded', () => {
         contentHtml = `
           <div class="stack-groups">
             ${data.categories
-              .map(
-                (cat) => `
+            .map(
+              (cat) => `
                 <div class="stack-group">
                   <div class="stack-group-head">
                     <span class="stack-group-title">${cat.name}</span>
@@ -424,8 +424,8 @@ document.addEventListener('DOMContentLoaded', () => {
                   </div>
                 </div>
               `
-              )
-              .join('')}
+            )
+            .join('')}
           </div>
         `;
       } else {
@@ -608,9 +608,21 @@ document.addEventListener('DOMContentLoaded', () => {
   if (previewCvBtn && mediaModal && mediaModalBody && mediaModalTitle) {
     previewCvBtn.addEventListener('click', () => {
       const pdfUrl = previewCvBtn.dataset.cvSrc;
+      const fullPdfUrl = new URL(pdfUrl, window.location.href).href;
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+      const viewerSrc = isMobile
+        ? `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(fullPdfUrl)}`
+        : pdfUrl;
+
       mediaModalTitle.textContent = 'Gaurav Singh — CV (PDF)';
       mediaModalBody.innerHTML = `
-        <iframe src="${pdfUrl}" class="cv-preview-frame" title="Gaurav Singh CV Preview"></iframe>
+        <div style="width: 100%; display: flex; flex-direction: column; gap: 10px;">
+          <iframe src="${viewerSrc}" class="cv-preview-frame" title="Gaurav Singh CV Preview"></iframe>
+          <a href="${pdfUrl}" target="_blank" rel="noopener" class="btn-connect" style="align-self: center; font-size: 0.78rem; padding: 8px 18px;">
+            Open Full PDF ↗
+          </a>
+        </div>
       `;
       mediaModal.classList.add('open');
       mediaModal.setAttribute('aria-hidden', 'false');
