@@ -1,0 +1,783 @@
+/* ===== THEME TOGGLE BUTTON ===== */
+.theme-toggle {
+  position: relative;
+  width: 62px;
+  height: 32px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(145deg, #2a2a2a 0%, #141414 100%);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.65),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-toggle:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.theme-toggle:active {
+  transform: scale(0.94);
+}
+
+/* ===== LIGHT MODE OVERRIDES ===== */
+[data-theme="light"] {
+  --bg: #f6f6f4;
+  --surface: #ffffff;
+  --line: rgba(0, 0, 0, 0.12);
+  --orange: #ff6a00;
+  --orange-glow: rgba(255, 106, 0, 0.28);
+  --orange-hover: #e55e00;
+  --text: #141414;
+  --muted: #4f4f4f;
+}
+
+[data-theme="light"] body,
+[data-theme="light"] .hero-shell {
+  background: #f6f6f4;
+  color: #141414;
+}
+
+/* Sliding glossy thumb (Dark mode = WHITE, right side) */
+.toggle-thumb {
+  position: relative;
+  width: 28px;
+  height: 24px;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #ffffff 0%, #e4e4e4 55%, #cfcfcf 100%);
+  color: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.16),
+    0 2px 6px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(26px);
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1),
+    background 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+.toggle-icon {
+  position: absolute;
+  transition: opacity 0.25s ease, transform 0.35s ease;
+}
+
+/* Dark mode shows Moon */
+.icon-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.icon-sun {
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.6);
+}
+
+/* Light mode: soft light track + ORANGE glossy thumb on the left */
+[data-theme="light"] .theme-toggle {
+  border-color: rgba(255, 106, 0, 0.35);
+  background: linear-gradient(145deg, #e9e9e6 0%, #ffffff 100%);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.12),
+    0 2px 8px rgba(255, 106, 0, 0.14);
+}
+
+[data-theme="light"] .theme-toggle:hover {
+  border-color: var(--orange);
+}
+
+[data-theme="light"] .toggle-thumb {
+  transform: translateX(0);
+  background: linear-gradient(145deg, #ff8f3a 0%, #ff6a00 55%, #cc4d00 100%);
+  color: #ffffff;
+  border-color: rgba(255, 220, 190, 0.85);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.45),
+    inset 0 -2px 4px rgba(120, 35, 0, 0.35),
+    0 2px 8px rgba(255, 106, 0, 0.45);
+}
+
+/* Light mode shows Sun */
+[data-theme="light"] .icon-sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+[data-theme="light"] .icon-moon {
+  opacity: 0;
+  transform: rotate(45deg) scale(0.6);
+}
+
+/* Welcome Overlay */
+[data-theme="light"] .welcome-overlay {
+  background: #ecece9;
+  color: #141414;
+}
+
+[data-theme="light"] .wp-frame {
+  background:
+    repeating-linear-gradient(-45deg,
+      rgba(0, 0, 0, 0.025),
+      rgba(0, 0, 0, 0.025) 2px,
+      transparent 2px,
+      transparent 8px),
+    #f9f9f7;
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .wp-top,
+[data-theme="light"] .wp-name,
+[data-theme="light"] #percentage {
+  color: #141414;
+}
+
+[data-theme="light"] .wp-num,
+[data-theme="light"] .wp-desc {
+  color: #4f4f4f;
+}
+
+[data-theme="light"] .wp-progress-track {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="light"] .wp-skip-btn {
+  color: #ffffff;
+}
+
+[data-theme="light"] .wp-skip-btn:hover {
+  background: #141414;
+  color: #ffffff;
+}
+
+/* Match SVG emblem cutout to light frame */
+[data-theme="light"] .wp-emblem path {
+  fill: #f9f9f7;
+}
+
+/* Header & Left Rail */
+[data-theme="light"] .topbar {
+  background: rgba(249, 249, 247, 0.96);
+  border-bottom-color: rgba(255, 106, 0, 0.35);
+}
+
+[data-theme="light"] .topnav a:hover,
+[data-theme="light"] .topnav a.active {
+  color: #111111;
+}
+
+[data-theme="light"] .left-rail {
+  background: #f2f2ef;
+}
+
+[data-theme="light"] .status-text {
+  color: #4f4f4f;
+}
+
+[data-theme="light"] .social-icon {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+[data-theme="light"] .social-icon.github {
+  color: #141414;
+}
+
+[data-theme="light"] .social-icon.github:hover {
+  border-color: #141414;
+}
+
+/* Hero Stage */
+[data-theme="light"] .hero-stage {
+  background:
+    repeating-linear-gradient(-45deg,
+      rgba(0, 0, 0, 0.025),
+      rgba(0, 0, 0, 0.025) 2px,
+      transparent 2px,
+      transparent 8px),
+    #f6f6f4;
+}
+
+[data-theme="light"] .headline {
+  color: #111111;
+}
+
+[data-theme="light"] .metallic-star {
+  color: #ff6a00;
+  text-shadow: 0 0 18px rgba(255, 106, 0, 0.28);
+}
+
+[data-theme="light"] .btn-white {
+  background: #141414;
+  color: #ffffff;
+}
+
+[data-theme="light"] .btn-white:hover {
+  background: #ff6a00;
+  color: #ffffff;
+}
+
+[data-theme="light"] .right-menu,
+[data-theme="light"] .right-menu a {
+  color: #4f4f4f;
+}
+
+[data-theme="light"] .right-menu a:hover,
+[data-theme="light"] .right-menu a.active {
+  color: #111111;
+}
+
+[data-theme="light"] .code-card,
+[data-theme="light"] .solutions-card {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .code-card p,
+[data-theme="light"] .solutions-card p {
+  color: #4a4a4a;
+}
+
+[data-theme="light"] .arrow-btn {
+  background: #141414;
+  color: #ffffff;
+}
+
+[data-theme="light"] .arrow-btn:hover {
+  background: var(--orange);
+}
+
+[data-theme="light"] .fullstack-bar {
+  background: linear-gradient(115deg,
+      rgba(255, 255, 255, 0.94) 10%,
+      rgba(232, 232, 228, 0.88) 55%);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .fullstack-bar p {
+  color: #2f2f2f;
+}
+
+[data-theme="light"] .see-projects {
+  color: #141414;
+}
+
+/* Slide-Out Pages & About */
+[data-theme="light"] .slide-backdrop {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+[data-theme="light"] .slide-page,
+[data-theme="light"] .slide-scroll,
+[data-theme="light"] .about-content {
+  background: #f6f6f4;
+  color: #141414;
+}
+
+[data-theme="light"] .about-content .slide-header-row {
+  background: #f6f6f4;
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .btn-close-slide {
+  border-color: rgba(0, 0, 0, 0.2);
+  color: #1f1f1f;
+}
+
+[data-theme="light"] .btn-close-slide:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+[data-theme="light"] .about-intro p,
+[data-theme="light"] .slide-sub,
+[data-theme="light"] .edu-meta,
+[data-theme="light"] .journey-card p,
+[data-theme="light"] .blog-info p,
+[data-theme="light"] .proj-body p,
+[data-theme="light"] .info-modal-desc,
+[data-theme="light"] .article-body {
+  color: #4a4a4a;
+}
+
+[data-theme="light"] .edu-card,
+[data-theme="light"] .journey-card,
+[data-theme="light"] .client-quote-card,
+[data-theme="light"] .proj-card,
+[data-theme="light"] .contact-form,
+[data-theme="light"] .info-item-card,
+[data-theme="light"] .stack-group {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .edu-head h4,
+[data-theme="light"] .journey-card h4,
+[data-theme="light"] .quote-author strong,
+[data-theme="light"] .proj-body h3,
+[data-theme="light"] .blog-info h3,
+[data-theme="light"] .detail-row a,
+[data-theme="light"] .detail-row span,
+[data-theme="light"] .info-card-label,
+[data-theme="light"] .article-body h4 {
+  color: #141414;
+}
+
+[data-theme="light"] .edu-sub,
+[data-theme="light"] .block-title,
+[data-theme="light"] .form-group label,
+[data-theme="light"] .char-count,
+[data-theme="light"] .stack-group-count,
+[data-theme="light"] .article-meta {
+  color: #5a5a5a;
+}
+
+[data-theme="light"] .info-pill,
+[data-theme="light"] .stack-tag {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.14);
+  color: #222222;
+}
+
+[data-theme="light"] .pill-orange {
+  background: rgba(255, 106, 0, 0.1);
+  border-color: rgba(255, 106, 0, 0.45);
+  color: #d95700;
+}
+
+[data-theme="light"] .philosophy-line,
+[data-theme="light"] .quote-text,
+[data-theme="light"] .proj-link.muted {
+  color: #333333;
+}
+
+[data-theme="light"] .about-footer,
+[data-theme="light"] .blog-list,
+[data-theme="light"] .blog-item,
+[data-theme="light"] .detail-row,
+[data-theme="light"] .info-modal-actions,
+[data-theme="light"] .stack-group-head {
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .signature {
+  color: rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="light"] .btn-cv-outline,
+[data-theme="light"] .btn-cv-ghost {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.2);
+  color: #1f1f1f;
+}
+
+[data-theme="light"] .btn-cv-outline:hover,
+[data-theme="light"] .btn-cv-ghost:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+/* Projects Tabs & Cards */
+[data-theme="light"] .proj-tabs {
+  background: #ecece9;
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .proj-tab {
+  color: #4f4f4f;
+}
+
+[data-theme="light"] .proj-tab.active {
+  background: #ffffff;
+  border-color: var(--orange);
+  color: #141414;
+}
+
+[data-theme="light"] .tab-count {
+  background: rgba(0, 0, 0, 0.08);
+  color: #333333;
+}
+
+[data-theme="light"] .proj-img-wrap,
+[data-theme="light"] .info-card-thumb {
+  background: #e9e9e6;
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Blog & Contact */
+[data-theme="light"] .blog-item:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="light"] .blog-arrow {
+  border-color: rgba(0, 0, 0, 0.2);
+  color: #141414;
+}
+
+[data-theme="light"] .form-group input,
+[data-theme="light"] .form-group textarea {
+  background: #f6f6f4;
+  border-color: rgba(0, 0, 0, 0.16);
+  color: #141414;
+}
+
+/* Modals */
+[data-theme="light"] .media-modal-box,
+[data-theme="light"] .info-modal-box {
+  background: #ffffff;
+  color: #141414;
+}
+
+[data-theme="light"] .media-modal-header,
+[data-theme="light"] .info-modal-header {
+  background: #f6f6f4;
+  border-bottom-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .media-modal-body {
+  background: #ecece9;
+}
+
+[data-theme="light"] .info-modal-backdrop,
+[data-theme="light"] .media-modal-backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="light"] .article-body code {
+  background: rgba(0, 0, 0, 0.06);
+  color: #d95700;
+}
+
+/* Mobile right-menu divider */
+@media (max-width: 1080px) {
+  [data-theme="light"] .right-menu {
+    border-bottom-color: rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* ============================================
+   SMOOTH TRANSITIONS (Buttons, Theme & Pages)
+   ============================================ */
+
+/* 1. Smooth Dark ↔ Light Theme Fade */
+body,
+.topbar,
+.left-rail,
+.hero-stage,
+.code-card,
+.solutions-card,
+.fullstack-bar,
+.slide-page,
+.slide-scroll,
+.about-content,
+.edu-card,
+.journey-card,
+.proj-card,
+.contact-form,
+.info-item-card,
+.stack-group,
+.media-modal-box,
+.info-modal-box,
+.wp-frame {
+  transition:
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 2. Tactile Smooth Click / Press on All Buttons & Nav Links */
+.btn-contact,
+.btn-white,
+.btn-connect,
+.btn-cv-outline,
+.btn-cv-ghost,
+.btn-close-slide,
+.btn-submit,
+.wp-skip-btn,
+.proj-tab,
+.arrow-btn,
+.social-icon,
+.topnav a,
+.right-menu a {
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+  will-change: transform;
+}
+
+.welcome-overlay {
+  transition:
+    transform 0.75s cubic-bezier(0.77, 0, 0.175, 1),
+    opacity 0.5s ease,
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle press-down scale when clicked/tapped */
+.btn-contact:active,
+.btn-white:active,
+.btn-connect:active,
+.btn-cv-outline:active,
+.btn-cv-ghost:active,
+.btn-close-slide:active,
+.btn-submit:active,
+.wp-skip-btn:active,
+.proj-tab:active,
+.arrow-btn:active,
+.theme-toggle:active,
+.social-icon:active {
+  transform: scale(0.94) !important;
+}
+
+/* Soft lift on hover for primary CTAs */
+.btn-contact:hover,
+.btn-connect:hover,
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px var(--orange-glow);
+}
+
+/* Smooth slide transition for Pages & Backdrop */
+.slide-backdrop {
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide-page {
+  transform: translate3d(100%, 0, 0);
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.38s ease,
+    background-color 0.35s ease;
+}
+
+.slide-page.active {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+/* Subtle stagger fade-in for content inside opened page */
+.slide-page .slide-inner,
+.slide-page .about-content {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.4s ease 0.12s,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+
+.slide-page.active .slide-inner,
+.slide-page.active .about-content {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Smooth Modal Pop-in */
+.media-modal,
+.info-modal {
+  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.media-modal-box,
+.info-modal-box {
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease,
+    background-color 0.35s ease;
+}
+
+/* Smooth Project Tab Switch */
+.projects-list:not([hidden]) {
+  animation: tabFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes tabFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+html.skip-welcome #welcome-screen,
+html.skip-welcome #name-gate {
+  display: none !important;
+}
+
+/* ===== Step 1: Visitor Name Gate ===== */
+.name-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background:
+    repeating-linear-gradient(-45deg,
+      rgba(255, 255, 255, 0.02),
+      rgba(255, 255, 255, 0.02) 2px,
+      transparent 2px,
+      transparent 8px),
+    rgba(12, 12, 12, 0.96);
+  color: var(--text, #f5f5f5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.name-gate.is-hidden {
+  opacity: 0;
+  transform: translate3d(0, -24px, 0);
+  pointer-events: none;
+}
+
+.name-gate-card {
+  width: 100%;
+  max-width: 460px;
+  text-align: center;
+  padding: 40px 32px;
+  background: rgba(14, 14, 14, 0.96);
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.14));
+  border-radius: 28px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+
+.name-gate-eyebrow {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--orange, #ff6a00);
+  margin-bottom: 12px;
+}
+
+.name-gate-title {
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+.name-gate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.name-gate-input {
+  width: 100%;
+  padding: 13px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.2));
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text, #ffffff);
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 0.95rem;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.name-gate-input:focus {
+  border-color: var(--orange, #ff6a00);
+  box-shadow: 0 0 0 3px var(--orange-glow, rgba(255, 106, 0, 0.25));
+}
+
+.name-gate-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.name-gate-btn {
+  padding: 10px 24px;
+  font-size: 0.78rem;
+}
+
+.name-gate-skip {
+  background: transparent;
+  border: none;
+  color: var(--muted, #b5b5b5);
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.74rem;
+  cursor: pointer;
+  padding: 8px 12px;
+  transition: color 0.2s ease;
+}
+
+.name-gate-skip:hover {
+  color: var(--orange, #ff6a00);
+}
+
+/* Keep welcome frame waiting until name gate closes */
+.wp-frame {
+  animation-play-state: paused;
+}
+
+.welcome-overlay.is-active .wp-frame {
+  animation-play-state: running;
+}
+
+/* Light Mode support for Name Gate */
+[data-theme="light"] .name-gate {
+  background:
+    repeating-linear-gradient(-45deg,
+      rgba(0, 0, 0, 0.025),
+      rgba(0, 0, 0, 0.025) 2px,
+      transparent 2px,
+      transparent 8px),
+    linear-gradient(rgba(248, 246, 246, 0.55), rgba(248, 246, 246, 0.72)),
+    #f8f6f6;
+  color: #141414;
+}
+
+[data-theme="light"] .name-gate-card {
+  background: #f9f9f7;
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .name-gate-input {
+  background: #ffffff;
+  color: #141414;
+  border-color: rgba(0, 0, 0, 0.18);
+}
+
+/* Different color & font for the visitor's name in the welcome greeting */
+.wp-visitor-name {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--orange, #ff6a00);
+  letter-spacing: 0.02em;
+}
+
+/* Optional: slightly deeper orange in light mode for crisp contrast */
+[data-theme="light"] .wp-visitor-name {
+  color: #e55e00;
+}

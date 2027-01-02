@@ -7,8 +7,9 @@
   <title>Gaurav Singh — Full-Stack Developer</title>
   <meta name="description"
     content="Portfolio of Gaurav Singh — Full-Stack Developer & IT Professional specializing in HTML, CSS, JavaScript, Node.js, .NET, and SQL Server." />
-  <link rel="icon" type="image/svg+xml" href="assets/MyLogo.svg" />
   <meta name="theme-color" content="#070707" />
+  <meta name="google-site-verification" content="LmfM2X6ugvkJ_Ixdo6DLUyDUyqOwDregmPk91n5Esjc" />
+  <link rel="icon" type="image/svg+xml" href="assets/MyLogo.svg" />
   <link rel="preload" as="image" href="./assets/myImg2Copy.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,14 +17,33 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="lightMode.css" />
   <script>
     if (sessionStorage.getItem("portfolioWelcomeSeen") === "true") {
       document.documentElement.classList.add("skip-welcome");
+    }
+    if (localStorage.getItem("portfolioTheme") === "light") {
+      document.documentElement.setAttribute("data-theme", "light");
     }
   </script>
 </head>
 
 <body>
+  <!-- Step 1: Ask Visitor Name -->
+  <div id="name-gate" class="name-gate" aria-label="Name prompt">
+    <div class="name-gate-card">
+      <p class="name-gate-eyebrow">WELCOME TO MY PORTFOLIO</p>
+      <h2 class="name-gate-title">Hello, what's your name?</h2>
+      <form id="nameGateForm" class="name-gate-form" autocomplete="off">
+        <input type="text" id="visitorNameInput" class="name-gate-input" placeholder="Type your name..." maxlength="24"
+          aria-label="Your name" autofocus />
+        <div class="name-gate-actions">
+          <button type="submit" class="wp-skip-btn name-gate-btn">Continue &rarr;</button>
+          <button type="button" id="nameGateSkip" class="name-gate-skip">Skip</button>
+        </div>
+      </form>
+    </div>
+  </div>
   <!-- Welcome Splash Overlay -->
   <div id="welcome-screen" class="welcome-overlay" aria-label="Welcome screen">
     <div class="wp-frame">
@@ -93,7 +113,33 @@
         <a href="#blog">Blog</a>
       </nav>
 
-      <div class="contact-cell">
+      <div class="contact-cell" style="gap: 10px; align-items: center;">
+        <button type="button" id="themeToggle" class="theme-toggle" role="switch" aria-checked="false"
+          aria-label="Switch to light mode" title="Toggle Light">
+          <span class="toggle-thumb">
+            <!-- Sun icon (shown in light mode) -->
+            <svg class="toggle-icon icon-sun" viewBox="0 0 24 24" width="14" height="14" fill="none"
+              stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"></circle>
+              <line x1="12" y1="2.5" x2="12" y2="5"></line>
+              <line x1="12" y1="19" x2="12" y2="21.5"></line>
+              <line x1="2.5" y1="12" x2="5" y2="12"></line>
+              <line x1="19" y1="12" x2="21.5" y2="12"></line>
+              <line x1="5.2" y1="5.2" x2="7" y2="7"></line>
+              <line x1="17" y1="17" x2="18.8" y2="18.8"></line>
+              <line x1="18.8" y1="5.2" x2="17" y2="7"></line>
+              <line x1="7" y1="17" x2="5.2" y2="18.8"></line>
+            </svg>
+
+            <!-- Moon + stars icon (shown in dark mode) -->
+            <svg class="toggle-icon icon-moon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"
+              aria-hidden="true">
+              <path d="M14.5 3.5a8.5 8.5 0 1 0 6 14.5 7 7 0 1 1-6-14.5z"></path>
+              <path d="M17.5 6.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z"></path>
+              <circle cx="20.5" cy="13.2" r="0.9"></circle>
+            </svg>
+          </span>
+        </button>
         <a href="#contact" class="btn-contact">Contact</a>
       </div>
     </header>
@@ -213,8 +259,8 @@
     <div class="about-split">
       <div class="about-visual">
         <span class="about-logo-mark">Gaurav</span>
-        <img src="assets/myImg2Copy.webp" alt="Gaurav Singh" class="about-photo" width="600" height="800"
-          loading="lazy" decoding="async" />
+        <img src="assets/myimg5.webp" alt="Gaurav Singh" class="about-photo" width="600" height="800" loading="lazy"
+          decoding="async" />
 
         <span class="float-pill pill-1">Websites</span>
         <span class="float-pill pill-2">3D &amp; Blender</span>
@@ -410,8 +456,8 @@
         <!-- Project 02 -->
         <article class="proj-card">
           <div class="proj-img-wrap" data-media-trigger>
-            <video src="videos/msenterprises video.mp4" poster="assets/msenterprises.webp" preload="none"
-              muted loop playsinline></video>
+            <video src="videos/msenterprises video.mp4" poster="assets/msenterprises.webp" preload="none" muted loop
+              playsinline></video>
             <span class="proj-badge">02</span>
             <span class="media-expand-hint">⤢ Expand</span>
           </div>
@@ -464,7 +510,8 @@
         <!-- Project 04 -->
         <article class="proj-card">
           <div class="proj-img-wrap" data-media-trigger>
-            <video src="videos/calculator.mp4" poster="assets/calculator.webp" preload="none" muted loop playsinline></video>
+            <video src="videos/calculator.mp4" poster="assets/calculator.webp" preload="none" muted loop
+              playsinline></video>
             <span class="proj-badge">04</span>
             <span class="media-expand-hint">⤢ Expand</span>
           </div>
@@ -491,7 +538,8 @@
         <!-- Clone 01 -->
         <article class="proj-card">
           <div class="proj-img-wrap" data-media-trigger>
-            <video src="videos/amazonWebPage.mp4" poster="assets/amazon.webp" preload="none" muted loop playsinline></video>
+            <video src="videos/amazonWebPage.mp4" poster="assets/amazon.webp" preload="none" muted loop
+              playsinline></video>
             <span class="proj-badge">01</span>
             <span class="media-expand-hint">⤢ Expand</span>
           </div>
@@ -512,7 +560,8 @@
         <!-- Clone 02 -->
         <article class="proj-card">
           <div class="proj-img-wrap" data-media-trigger>
-            <video src="videos/visionHomePage.mp4" poster="assets/vision Academy.webp" preload="none" muted loop playsinline></video>
+            <video src="videos/visionHomePage.mp4" poster="assets/vision Academy.webp" preload="none" muted loop
+              playsinline></video>
             <span class="proj-badge">02</span>
             <span class="media-expand-hint">⤢ Expand</span>
           </div>
@@ -533,7 +582,8 @@
         <!-- Clone 03 -->
         <article class="proj-card">
           <div class="proj-img-wrap" data-media-trigger>
-            <video src="videos/visoinloginpage.mp4" poster="assets/vision Academy loginPage.webp" preload="none" muted loop playsinline></video>
+            <video src="videos/visoinloginpage.mp4" poster="assets/vision Academy loginPage.webp" preload="none" muted
+              loop playsinline></video>
             <span class="proj-badge">03</span>
             <span class="media-expand-hint">⤢ Expand</span>
           </div>

@@ -630,56 +630,75 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ===== Welcome Splash Overlay =====
+  // ===== Step 1: Name Gate → Step 2: Welcome Splash Overlay =====
   (function initWelcomeScreen() {
+    const nameGate = document.getElementById('name-gate');
+    const nameForm = document.getElementById('nameGateForm');
+    const nameInput = document.getElementById('visitorNameInput');
+    const nameSkipBtn = document.getElementById('nameGateSkip');
+
     const screen = document.getElementById('welcome-screen');
     const skipBtn = document.getElementById('welcome-skip');
     if (!screen) return;
 
     if (sessionStorage.getItem('portfolioWelcomeSeen') === 'true') {
+      if (nameGate) nameGate.remove();
       screen.remove();
       return;
     }
 
     document.body.classList.add('welcome-lock');
 
-    const percentEl = document.getElementById('percentage');
-    const progressBar = screen.querySelector('.wp-progress-bar');
+    function startWelcome(visitorName) {
+      // Hide name gate cleanly
+      if (nameGate) {
+        nameGate.classList.add('is-hidden');
+        setTimeout(() => nameGate.remove(), 550);
+      }
 
-    if (percentEl || progressBar) {
-      const duration = 2000;
-      const startTime = performance.now();
+      // Trigger wpFrameFadeUp animation now
+      screen.classList.add('is-active');
 
-      const updateProgress = (now) => {
-        const progress = Math.min((now - startTime) / duration, 1);
-        if (percentEl) percentEl.textContent = `${Math.round(progress * 100)}%`;
-        if (progressBar) progressBar.style.transform = `scaleX(${progress})`;
-        if (progress < 1) {
-          requestAnimationFrame(updateProgress);
-        }
+      const percentEl = document.getElementById('percentage');
+      const progressBar = screen.querySelector('.wp-progress-bar');
+
+      if (percentEl || progressBar) {
+        const duration = 2200;
+        const startTime = performance.now();
+
+        const updateProgress = (now) => {
+          const progress = Math.min((now - startTime) / duration, 1);
+          if (percentEl) percentEl.textContent = `${Math.round(progress * 100)}%`;
+          if (progressBar) progressBar.style.transform = `scaleX(${progress})`;
+          if (progress < 1) {
+            requestAnimationFrame(updateProgress);
+          }
+        };
+
+        requestAnimationFrame(updateProgress);
+      }
+
+      const closeWelcome = () => {
+        if (screen.classList.contains('is-hidden')) return;
+        screen.classList.add('is-hidden');
+        document.body.classList.remove('welcome-lock');
+        sessionStorage.setItem('portfolioWelcomeSeen', 'true');
+        setTimeout(() => screen.remove(), 750);
       };
 
-      requestAnimationFrame(updateProgress);
+      const timer = setTimeout(closeWelcome, 3200);
+
+      if (skipBtn) {
+        skipBtn.addEventListener('click', () => {
+          clearTimeout(timer);
+          closeWelcome();
+        });
+      }
+
+      initWelcomeHeader(visitorName);
     }
 
-    const closeWelcome = () => {
-      if (screen.classList.contains('is-hidden')) return;
-      screen.classList.add('is-hidden');
-      document.body.classList.remove('welcome-lock');
-      sessionStorage.setItem('portfolioWelcomeSeen', 'true');
-      setTimeout(() => screen.remove(), 750);
-    };
-
-    const timer = setTimeout(closeWelcome, 2600);
-
-    if (skipBtn) {
-      skipBtn.addEventListener('click', () => {
-        clearTimeout(timer);
-        closeWelcome();
-      });
-    }
-
-    function initWelcomeHeader() {
+    function initWelcomeHeader(visitorName) {
       const greetingEl = document.getElementById('wpGreeting');
       const yearEl = document.getElementById('wpYear');
       const timeEl = document.getElementById('wpTime');
@@ -700,38 +719,66 @@ document.addEventListener('DOMContentLoaded', () => {
         year: 'numeric',
       }).format(now);
 
-      let greeting = 'Good evening 🌇';
+      let baseGreeting = 'Good evening';
+      let emoji = '🌇';
       if (istHour >= 5 && istHour < 12) {
-        greeting = 'Good morning 🌅';
+        baseGreeting = 'Good morning';
+        emoji = '🌅';
       } else if (istHour >= 12 && istHour < 17) {
-        greeting = 'Good afternoon ☀️';
+        baseGreeting = 'Good afternoon';
+        emoji = '☀️';
       } else if (istHour >= 17 && istHour < 22) {
-        greeting = 'Good evening 🌇';
+        baseGreeting = 'Good evening';
+        emoji = '🌇';
       } else {
-        greeting = 'Good night 🌙';
+        baseGreeting = 'Good night';
+        emoji = '🌙';
       }
+
+      const cleanName = (visitorName || '').trim();
+      const greeting = cleanName
+        ? `${baseGreeting}, ${cleanName} ${emoji}`
+        : `${baseGreeting} ${emoji}`;
 
       if (yearEl) yearEl.textContent = istYear;
 
       if (greetingEl) {
-        greetingEl.textContent = '';
+        greetingEl.innerHTML = '';
         greetingEl.classList.add('is-typing');
 
-        const chars = Array.from(greeting);
-        let index = 0;
-        const typeSpeed = 75;
+        const prefixChars = Array.from(cleanName ? `${baseGreeting}, ` : `${baseGreeting} `);
+        const nameChars = cleanName ? Array.from(cleanName) : [];
+        const suffixChars = cleanName ? Array.from(` ${emoji}`) : Array.from(emoji);
+
+        // Create target nodes: prefix text + styled name span + emoji suffix
+        const prefixNode = document.createTextNode('');
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'wp-visitor-name';
+        const suffixNode = document.createTextNode('');
+
+        greetingEl.appendChild(prefixNode);
+        if (cleanName) greetingEl.appendChild(nameSpan);
+        greetingEl.appendChild(suffixNode);
+
+        let step = 0;
+        const typeSpeed = 65;
 
         const typeNext = () => {
-          if (index < chars.length) {
-            greetingEl.textContent += chars[index];
-            index++;
-            setTimeout(typeNext, typeSpeed);
+          if (step < prefixChars.length) {
+            prefixNode.textContent += prefixChars[step];
+          } else if (step < prefixChars.length + nameChars.length) {
+            nameSpan.textContent += nameChars[step - prefixChars.length];
+          } else if (step < prefixChars.length + nameChars.length + suffixChars.length) {
+            suffixNode.textContent += suffixChars[step - prefixChars.length - nameChars.length];
           } else {
             setTimeout(() => greetingEl.classList.remove('is-typing'), 1000);
+            return;
           }
+          step++;
+          setTimeout(typeNext, typeSpeed);
         };
 
-        setTimeout(typeNext, 1000);
+        setTimeout(typeNext, 450);
       }
 
       const updateClock = () => {
@@ -749,6 +796,54 @@ document.addEventListener('DOMContentLoaded', () => {
       setInterval(updateClock, 10000);
     }
 
-    initWelcomeHeader();
+    // Wire up Step 1 form
+    if (nameGate && nameForm) {
+      nameForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const enteredName = nameInput ? nameInput.value.trim() : '';
+        if (enteredName) {
+          sessionStorage.setItem('portfolioVisitorName', enteredName);
+        }
+        startWelcome(enteredName);
+      });
+
+      if (nameSkipBtn) {
+        nameSkipBtn.addEventListener('click', () => {
+          startWelcome('');
+        });
+      }
+    } else {
+      startWelcome('');
+    }
   })();
+
+
+  const themeToggle = document.getElementById('themeToggle');
+  const rootEl = document.documentElement;
+
+  function applyTheme(theme) {
+    const isLight = theme === 'light';
+    if (isLight) {
+      rootEl.setAttribute('data-theme', 'light');
+      themeToggle.title = "Dark Mode ?"
+    } else {
+      rootEl.removeAttribute('data-theme');
+      themeToggle.title = "Light Mode ?"
+    }
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-checked', String(isLight));
+      themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+    }
+  }
+
+  applyTheme(localStorage.getItem('portfolioTheme') || 'dark');
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const isLight = rootEl.getAttribute('data-theme') === 'light';
+      const nextTheme = isLight ? 'dark' : 'light';
+      localStorage.setItem('portfolioTheme', nextTheme);
+      applyTheme(nextTheme);
+    });
+  }
 });

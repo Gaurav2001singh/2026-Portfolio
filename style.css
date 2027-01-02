@@ -2349,7 +2349,6 @@ a {
     grid-area: greeting;
     text-align: center;
     white-space: nowrap;
-    color: var(--orange);
   }
 
   .wp-year {
